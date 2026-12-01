@@ -108,6 +108,14 @@ func TestGenerate_LocalOnly(t *testing.T) {
 			t.Errorf("relative source url without ./ prefix: %s", u)
 		}
 	}
+	// The framework pages are read from the rosarium checkout itself, so
+	// they get an edit link; the build dir only adds the generated ones.
+	if !strings.Contains(pb, "edit_url: https://github.com/helmetica-framework/rosarium/edit/main/{path}") {
+		t.Errorf("no rosarium source with edit_url:\n%s", pb)
+	}
+	if _, err := os.Stat(filepath.Join(opts.Out, "root/modules/ROOT/pages/index.adoc")); err == nil {
+		t.Error("rosarium pages copied into the build dir: they would lose their edit link")
+	}
 	if strings.Contains(pb, "cupel") {
 		t.Error("disabled component in playbook")
 	}
@@ -121,6 +129,19 @@ func TestGenerate_LocalOnly(t *testing.T) {
 	// Second run must succeed on an existing build dir.
 	if err := runGenerate(context.Background(), opts, &log); err != nil {
 		t.Fatalf("rerun: %v", err)
+	}
+}
+
+// The default --root is ".", relative to an absolute build dir.
+func TestGenerate_RelativeRoot(t *testing.T) {
+	opts := fixture(t, true)
+	t.Chdir(opts.Root)
+	opts.Root = "."
+	if err := runGenerate(context.Background(), opts, &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	if pb := copyFile(t, filepath.Join(opts.Out, "playbook.yml")); !strings.Contains(pb, "url: ./..\n") {
+		t.Errorf("rosarium source not relative to the playbook:\n%s", pb)
 	}
 }
 

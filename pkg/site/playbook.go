@@ -3,6 +3,7 @@ package site
 import (
 	"fmt"
 
+	"github.com/helmetica-framework/rosarium/pkg/discover"
 	"sigs.k8s.io/yaml"
 )
 
@@ -11,8 +12,24 @@ const (
 	SiteTitle = "Helmetica Docs"
 	// renovate: datasource=github-releases depName=vshn/antora-ui
 	UIBundle = "https://github.com/vshn/antora-ui/releases/download/v3.2.0/ui-bundle.zip"
-	editURL  = "https://github.com/helmetica-framework/%s/edit/%s/{path}"
+	repoURL  = "https://github.com/helmetica-framework/%s/%s/%s/%s"
 )
+
+// Rosarium is the framework component: rosarium's own docs/.
+var Rosarium = Source{Name: "ROOT", Title: "Helmetica Framework", Branch: "main", Repo: discover.Repo{Name: "rosarium"}}
+
+// RepoURL links to path in the GitHub repo of s; how is "edit" for a file
+// or "tree" for a directory.
+func (s Source) RepoURL(how, path string) string {
+	repo, branch := s.Repo.Name, s.Branch
+	if repo == "" {
+		repo = s.Name
+	}
+	if branch == "" {
+		branch = "main"
+	}
+	return fmt.Sprintf(repoURL, repo, how, branch, path)
+}
 
 // PlaybookInput is everything WritePlaybook needs.
 type PlaybookInput struct {
@@ -40,9 +57,11 @@ func WritePlaybook(path string, in PlaybookInput) error {
 			"url":        s.LocalDir,
 			"branches":   "HEAD",
 			"start_path": "docs",
-			"edit_url":   fmt.Sprintf(editURL, s.Repo.Name, s.Branch),
+			"edit_url":   s.RepoURL("edit", "{path}"),
 		})
-		attrs["rosarium-has-"+s.Name] = ""
+		if s.Name != Rosarium.Name {
+			attrs["rosarium-has-"+s.Name] = ""
+		}
 	}
 	if in.BuildRepo != "" {
 		sources = append(sources, map[string]any{

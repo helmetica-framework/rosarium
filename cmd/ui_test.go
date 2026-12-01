@@ -31,3 +31,17 @@ func TestUIOverridesDoNotPinBundleAssets(t *testing.T) {
 		t.Error("helmetica-styles.hbs missing")
 	}
 }
+
+// Generated pages have no source file of their own: the toolbar falls back
+// to the page-edit-url attribute rosarium writes into them.
+func TestToolbarFallsBackToEditURLAttribute(t *testing.T) {
+	b, err := os.ReadFile("../ui/partials/toolbar.hbs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"page.editUrl", "page.attributes.edit-url", "Edit this Page"} {
+		if !regexp.MustCompile(regexp.QuoteMeta(want)).Match(b) {
+			t.Errorf("toolbar.hbs lacks %s", want)
+		}
+	}
+}

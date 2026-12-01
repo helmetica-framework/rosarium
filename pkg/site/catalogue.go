@@ -18,7 +18,7 @@ func WriteCatalogue(path string, reagents []Source, skipped []discover.Skipped) 
 	sort.Slice(sorted, func(i, j int) bool { return sorted[i].Title < sorted[j].Title })
 
 	var b strings.Builder
-	b.WriteString("= Reagent catalogue\n" + generatedHeader + "\n")
+	b.WriteString(header("Reagent catalogue", Rosarium.RepoURL("edit", "pkg/site/catalogue.go")) + "\n")
 	b.WriteString("Every service you can order on a Helmetica platform.\n\n")
 	if len(sorted) == 0 {
 		b.WriteString("No reagents are published yet.\n")

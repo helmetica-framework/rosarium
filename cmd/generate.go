@@ -195,8 +195,22 @@ func runGenerate(ctx context.Context, o generateOptions, log io.Writer) error {
 			return err
 		}
 	}
-	if err := copyDir(filepath.Join(o.Root, "docs"), filepath.Join(out, "root")); err != nil {
-		return fmt.Errorf("copying rosarium docs: %w", err)
+	// The framework pages are read from the rosarium checkout, so they get
+	// an edit link. root/ only adds the generated ones; it repeats the
+	// descriptor because Antora takes the nav from the last one.
+	rosarium := site.Rosarium
+	if rosarium.LocalDir, err = filepath.Abs(o.Root); err != nil {
+		return err
+	}
+	b, err := os.ReadFile(filepath.Join(o.Root, "docs", "antora.yml"))
+	if err != nil {
+		return fmt.Errorf("reading rosarium docs: %w", err)
+	}
+	if err := os.MkdirAll(filepath.Join(out, "root"), 0o755); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(out, "root", "antora.yml"), b, 0o644); err != nil {
+		return err
 	}
 	if err := copyDir(filepath.Join(o.Root, "ui"), filepath.Join(out, "ui")); err != nil && !errors.Is(err, fs.ErrNotExist) {
 		return fmt.Errorf("copying rosarium ui: %w", err)
@@ -235,6 +249,7 @@ func runGenerate(ctx context.Context, o generateOptions, log io.Writer) error {
 	if err := initBuildRepo(ctx, out); err != nil {
 		return err
 	}
+	sources = append([]site.Source{rosarium}, sources...)
 	for i := range sources {
 		// Antora resolves a relative URL against the playbook only with "./".
 		if rel, err := filepath.Rel(out, sources[i].LocalDir); err == nil {
