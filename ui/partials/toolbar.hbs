@@ -1,0 +1,17 @@
+{{!-- Copy of the vshn/antora-ui toolbar, plus the page-edit-url fallback. --}}
+<div class="toolbar" role="navigation">
+{{> nav-toggle}}
+  {{#with site.homeUrl}}
+  <a href="{{{relativize this}}}" class="home-link{{#if @root.page.home}} is-current{{/if}}" aria-label="Home"></a>
+  {{/with}}
+{{> breadcrumbs}}
+{{> page-versions}}
+  {{#if (and page.fileUri (not env.CI))}}
+  <div class="edit-this-page"><a href="{{page.fileUri}}">Edit this Page</a></div>
+  {{else if (and page.editUrl (or env.FORCE_SHOW_EDIT_PAGE_LINK (not page.origin.private)))}}
+  <div class="edit-this-page"><a href="{{page.editUrl}}">Edit this Page</a></div>
+  {{else if page.attributes.edit-url}}
+  {{!-- rosarium: generated pages link to the source they are generated from (:page-edit-url:). --}}
+  <div class="edit-this-page"><a href="{{page.attributes.edit-url}}">Edit this Page</a></div>
+  {{/if}}
+</div>
