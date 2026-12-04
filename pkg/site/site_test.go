@@ -276,7 +276,7 @@ func TestWritePlaybook_PreviewURL(t *testing.T) {
 	if site["url"] != "https://docs.helmetica.io/pr-preview/pr-12" || site["robots"] != "disallow" {
 		t.Errorf("preview site = %v", site)
 	}
-	if _, ok := site["keys"].(map[string]any)["plausible_script"]; ok {
+	if _, ok := site["keys"].(map[string]any)["plausible_hosted_script"]; ok {
 		t.Errorf("preview must not report to Plausible: %v", site["keys"])
 	}
 }
@@ -292,8 +292,8 @@ func TestWritePlaybook_DefaultsToProduction(t *testing.T) {
 	if site["url"] != SiteURL || site["robots"] != "allow" {
 		t.Errorf("production site = %v", site)
 	}
-	if got := site["keys"].(map[string]any)["plausible_script"]; got != PlausibleScript {
-		t.Errorf("plausible_script = %v, want %s", got, PlausibleScript)
+	if got := site["keys"].(map[string]any)["plausible_hosted_script"]; got != PlausibleScript {
+		t.Errorf("plausible_hosted_script = %v, want %s", got, PlausibleScript)
 	}
 }
 

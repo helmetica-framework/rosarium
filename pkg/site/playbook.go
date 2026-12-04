@@ -10,7 +10,7 @@ import (
 const (
 	SiteURL   = "https://docs.helmetica.io"
 	SiteTitle = "Helmetica Docs"
-	// The VSHN Antora UI loads https://plausible.io/js/<this> when the key is set.
+	// Rendered by ui/partials/helmetica-analytics.hbs as https://plausible.io/js/<this>.
 	PlausibleScript = "pa-NojN8JyYTClesza6B7wiE.js"
 	// renovate: datasource=github-releases depName=vshn/antora-ui
 	UIBundle = "https://github.com/vshn/antora-ui/releases/download/v3.2.0/ui-bundle.zip"
@@ -82,7 +82,7 @@ func WritePlaybook(path string, in PlaybookInput) error {
 		robots = "disallow"
 	} else {
 		// Previews would count as docs.helmetica.io traffic.
-		keys["plausible_script"] = PlausibleScript
+		keys["plausible_hosted_script"] = PlausibleScript
 	}
 	pb := map[string]any{
 		"site": map[string]any{
