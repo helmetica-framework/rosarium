@@ -1,0 +1,7 @@
+{{!-- Plausible's hosted script. The bundle's own snippet (site.keys.plausibleScript)
+      expects Plausible proxied on the site's own domain, which GitHub Pages
+      cannot do. Set only for production builds, see pkg/site/playbook.go. --}}
+{{#with site.keys.plausibleHostedScript}}
+<script async src="https://plausible.io/js/{{this}}"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+{{/with}}

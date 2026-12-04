@@ -45,3 +45,27 @@ func TestToolbarFallsBackToEditURLAttribute(t *testing.T) {
 		}
 	}
 }
+
+// GitHub Pages cannot proxy /js and /api/event, which the UI bundle's own
+// Plausible snippet expects, so the hosted script is loaded from a partial.
+func TestAnalyticsLoadsHostedPlausible(t *testing.T) {
+	head, err := os.ReadFile("../ui/partials/head.hbs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !regexp.MustCompile(`\{\{> helmetica-analytics\}\}`).Match(head) {
+		t.Error("head.hbs does not include helmetica-analytics")
+	}
+	b, err := os.ReadFile("../ui/partials/helmetica-analytics.hbs")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"site.keys.plausibleHostedScript", `src="https://plausible.io/js/{{this}}"`, "plausible.init()"} {
+		if !regexp.MustCompile(regexp.QuoteMeta(want)).Match(b) {
+			t.Errorf("helmetica-analytics.hbs lacks %s", want)
+		}
+	}
+	if regexp.MustCompile(`/api/event`).Match(b) {
+		t.Error("helmetica-analytics.hbs points at a same-origin endpoint GitHub Pages does not serve")
+	}
+}

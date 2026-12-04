@@ -10,6 +10,8 @@ import (
 const (
 	SiteURL   = "https://docs.helmetica.io"
 	SiteTitle = "Helmetica Docs"
+	// Rendered by ui/partials/helmetica-analytics.hbs as https://plausible.io/js/<this>.
+	PlausibleScript = "pa-NojN8JyYTClesza6B7wiE.js"
 	// renovate: datasource=github-releases depName=vshn/antora-ui
 	UIBundle = "https://github.com/vshn/antora-ui/releases/download/v3.2.0/ui-bundle.zip"
 	repoURL  = "https://github.com/helmetica-framework/%s/%s/%s/%s"
@@ -75,8 +77,12 @@ func WritePlaybook(path string, in PlaybookInput) error {
 	if url == "" {
 		url = SiteURL
 	}
+	keys := map[string]any{"search_page_path": "search.html"}
 	if url != SiteURL {
 		robots = "disallow"
+	} else {
+		// Previews would count as docs.helmetica.io traffic.
+		keys["plausible_hosted_script"] = PlausibleScript
 	}
 	pb := map[string]any{
 		"site": map[string]any{
@@ -84,7 +90,7 @@ func WritePlaybook(path string, in PlaybookInput) error {
 			"url":        url,
 			"start_page": "ROOT::index.adoc",
 			"robots":     robots,
-			"keys":       map[string]any{"search_page_path": "search.html"},
+			"keys":       keys,
 		},
 		"content": map[string]any{"sources": sources},
 		"ui": map[string]any{
