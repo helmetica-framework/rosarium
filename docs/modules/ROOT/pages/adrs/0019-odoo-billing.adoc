@@ -1,0 +1,48 @@
+= ADR0019 - Odoo Billing Integration
+
+:adr_author:    Nick Marti
+:adr_owner:     Schedar
+:adr_reviewers: Schedar
+:adr_date:      2026-12-08
+:adr_upd_date:  -
+:adr_status:    draft
+:adr_tags:      appcat, billing, chrysopoeia, framework, framework-2-0, odoo
+
+include::partial$adr-meta.adoc[]
+
+## Problem Statement
+
+To keep the framework agnostic against any specific ERP we decided to separate the billing framework into two parts; collection and shipping.
+The xref:0014-billing-for-claims.adoc[collection ADR] defines how we collect and store the necessary billing data.
+This ADR concerns itself with evaluating the needed data for Odoo.
+
+Since this might change in the future our current best guess is to look at what the Odoo Event Billing system expects as data.
+The Odoo Event Billing Rest API Endpoint expects a POST with the following information:
+
+- product_id
+- instance_id
+- sales_order_id
+- event_type
+- timestamp
+- size
+- item_description(optional)
+- item_group_description(optional)
+
+The only data that is missing is the sales_order_id, or in more generally a clear mapping between service and customer.
+
+## High level goals
+
+* All required information needs to be available via BillingData.
+* We have a clear attribution between service and customer.  
+ 
+## Proposals
+
+We define the attribution of service to customer to be on the namespace level, this way we can cover multi-tenant systems such as APPUiO,
+as well as clusters belonging to a single customer.
+
+## Decision
+
+## Consequences
+
+
+Related: xref:framework/framework-2-0/adrs/0014-billing-for-claims.adoc[]
