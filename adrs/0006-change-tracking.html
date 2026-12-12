@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns/website#">
+  <head itemscope itemtype="http://schema.org/WebSite">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>ADR0006 - Change Tracking :: Helmetica Docs</title>
+    <meta property="og:title" itemprop="name" content="ADR0006 - Change Tracking">
+    <meta name="twitter:title" content="ADR0006 - Change Tracking">
+    <link rel="canonical" href="https://docs.helmetica.io/adrs/0006-change-tracking.html">
+    <meta property="og:url" content="https://docs.helmetica.io/adrs/0006-change-tracking.html">
+    <link rel="prev" href="0005-package-format.html">
+    <link rel="next" href="0007-helm-tooling.html">
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../_/css/site-db8bacea.css">
+    <link rel="stylesheet" href="../_/css/helmetica.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Helmetica Docs" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="vshn_ch">
+<meta property="og:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<link itemprop="image" href="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<meta name="twitter:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+    <meta property="og:locale" content="en_US" />
+    <script>var uiRootPath = '../_'</script>
+    <script>var searchPagePath = 'search.html'</script>
+<script async src="https://plausible.io/js/pa-NojN8JyYTClesza6B7wiE.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<link rel="apple-touch-icon" sizes="152x152" href="/_/img/favicon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/_/img/favicon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/_/img/favicon-180x180.png">
+
+<link rel="icon" type="image/png" href="/_/img/favicon-196x196.png" sizes="196x196">
+<link rel="icon" type="image/png" href="/_/img/favicon-192x192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/_/img/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/_/img/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/_/img/favicon-32x32.png" sizes="32x32">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <div class="vshn_logo"></div>
+        <a href="https://docs.helmetica.io">Helmetica Docs
+          </a>
+      </div>
+      <button class="navbar-search-toggle" aria-label="Toggle search" aria-expanded="false" data-target="topbar-search">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </button>
+      <button class="navbar-burger" aria-label="Toggle navigation menu" aria-expanded="false" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-search" class="navbar-search">
+      <div class="search-field">
+        <input id="search-input" class="search-input" type="search" placeholder="Search" aria-label="Search">
+        <button type="submit" class="search-button" aria-label="Search">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+  <a class="navbar-link" href="#">VSHN</a>
+  <div class="navbar-dropdown">
+    <a class="navbar-item" target="_blank" href="https://www.vshn.ch/">Main website</a>
+    <a class="navbar-item" target="_blank" href="https://handbook.vshn.ch/">Handbook</a>
+    <a class="navbar-item" target="_blank" href="https://kb.vshn.ch/">Knowledge Base</a>
+    <a class="navbar-item" target="_blank" href="https://products.vshn.ch/">Products</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appuio.cloud/">APPUiO Cloud Docs</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appcat.ch/">AppCat Docs</a>
+    <a class="navbar-item" target="_blank" href="https://syn.tools/">Project Syn</a>
+    <a class="navbar-item" target="_blank" href="https://k8up.io/">K8up</a>
+  </div>
+</div>
+      </div>
+    </div>
+  </nav>
+</header><div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Helmetica Framework</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../concepts.html">Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../architecture.html">Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guidelines.html">Guidelines</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../reagents.html">Reagent catalogue</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle section"></button>
+    <a class="nav-link" href="index.html">ADRs</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0005-package-format.html">ADR0005 - Service Package Format</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="0006-change-tracking.html">ADR0006 - Change Tracking</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0007-helm-tooling.html">ADR0007 - Helm Tooling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0008-harness-depedencies.html">ADR0008 - Operator Harness / Dependencies Draft ADR</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0009-improve-wrapper-chart-ux.html">ADR0009 - Improve Wrapper Chart UX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0010-s3-bucket-provisioning.html">ADR0010 - S3 Bucket Provisioning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0011-crd-controller-architecture.html">ADR0011 - CRD Controller Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0012-testing.html">ADR0012 - Testing Concept</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0013-automatic-maintenance.html">ADR0013 - Automatic Service Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0014-billing-for-claims.html">ADR0014 - Billing for Claims</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0015-logging.html">ADR0015 - Logging</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0016-monitoring-alerting.html">ADR0016 - Monitoring and Alerting</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0017-nested-services.html">ADR0017 - Nested Services</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0018-custom-health-checks.html">ADR0018 - Custom Health Checks</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Helmetica Framework</span>
+  </div>
+  <ul class="components">
+    <li class="component-group"><span class="group-title">Framework</span>
+      <ul class="group-components">
+        <li class="component is-current"><a class="title" href="../index.html">Helmetica Framework</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../reagents.html">Catalogue</a></li>
+        <li class="component"><a class="title" href="../reagent-mariadb/index.html">MariaDB</a></li>
+        <li class="component"><a class="title" href="../reagent-redis/index.html">Redis</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Building reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../azoth/index.html">Azoth</a></li>
+        <li class="component"><a class="title" href="../cupel/index.html">Cupel</a></li>
+        <li class="component"><a class="title" href="../ferment/index.html">Ferment</a></li>
+        <li class="component"><a class="title" href="../transmuter/index.html">Transmuter</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Operators</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../adept/index.html">Adept</a></li>
+        <li class="component"><a class="title" href="../aludel-cloudscale/index.html">Aludel cloudscale</a></li>
+        <li class="component"><a class="title" href="../ampulla/index.html">Ampulla</a></li>
+        <li class="component"><a class="title" href="../chrysopoeia/index.html">Chrysopoeia</a></li>
+        <li class="component"><a class="title" href="../custos/index.html">Custos</a></li>
+        <li class="component"><a class="title" href="../libra/index.html">Libra</a></li>
+        <li class="component"><a class="title" href="../sigillum/index.html">Sigillum</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Platform</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../alembic/index.html">Alembic</a></li>
+        <li class="component"><a class="title" href="../athanor/index.html">Athanor</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle" aria-label="Toggle sidebar"></button>
+  <a href="../index.html" class="home-link" aria-label="Home"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Helmetica Framework</a></li>
+    <li><a href="index.html">ADRs</a></li>
+    <li><a href="0006-change-tracking.html">ADR0006 - Change Tracking</a></li>
+  </ul>
+</nav>
+  <div class="edit-this-page"><a href="https://github.com/helmetica-framework/rosarium/edit/main/docs/modules/ROOT/pages/adrs/0006-change-tracking.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-pagefind-body>
+<h1 class="page" data-pagefind-meta="title">ADR0006 - Change Tracking</h1>
+<div id="preamble">
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch meta-info-table">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Author</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sebastian Widmer</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Owner</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Reviewers</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Created</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-08-12</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Updated</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Status</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="draft  status-macro">draft</span></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Tags</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">framework, framework-2-0, helm, crossplane, package, distribution, gitops</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_problem_statement"><a class="anchor" href="#_problem_statement"></a>Problem Statement</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Framework 2.0 should be agnostic if the service is cattle or pets.
+It should enable service maintainers and operators to manage services with a low amount of customization and services with a high amount of customization.
+It should support low-risk services and high-risk services that need manual reviews before upgrades.
+Not every cluster is the same and it&#8217;s not always guaranteed that the test instances are exactly the same as the production instances.</p>
+</div>
+<div class="paragraph">
+<p>We want to make service operating and development as transparent as possible.
+We want to be able to see what changed between service releases and framework releases.</p>
+</div>
+<div class="paragraph">
+<p>We want to be able to do tiered releases of services and the framework.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_constraints"><a class="anchor" href="#_constraints"></a>Constraints</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>We decided to use Helm as the package format for services.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_high_level_goals"><a class="anchor" href="#_high_level_goals"></a>High level goals</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Support service maintainers and operators by allowing full change visibility from development to production clusters.</p>
+</li>
+<li>
+<p>Allow manual reviews of service upgrades and framework upgrades.</p>
+</li>
+<li>
+<p>Allow tiered automated releases of services and the framework.</p>
+</li>
+<li>
+<p>Keep components as modular as possible to reduce the blast radius of changes.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_proposal"><a class="anchor" href="#_proposal"></a>Proposal</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_change_tracking_system"><a class="anchor" href="#_change_tracking_system"></a>Change tracking system</h3>
+<div class="paragraph">
+<p>Everything is implemented as a Kubernetes controller and the state of the system is stored in Kubernetes CRDs.</p>
+</div>
+<div class="paragraph">
+<p>All controller components are managed and versioned by Project Syn.
+Project Syn is a GitOps Framework and cluster inventory system already in use by VSHN.
+It allows fine-grained control over the controller versions and makes changes visible in Git.</p>
+</div>
+<div class="paragraph">
+<p>Since Project Syn is too static for user self-serviced services, we will implement a change tracking system for the services in the Kubernetes API.
+A snapshot is created from every claim change consisting of the claim values and the OCI image digest of the chosen service package.</p>
+</div>
+<div class="paragraph">
+<p>The snapshots have an approval timestamp, the revision with the highest approval timestamp is considered the current revision of the service instance.
+If the user chooses automatic approval, the snapshot is automatically approved and the service instance is upgraded to the new revision.
+If the user chooses manual approval, the snapshot is created but not approved and the service instance stays on the current revision until the user approves the snapshot.</p>
+</div>
+<div class="listingblock">
+<div class="title">Example of a snapshot</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: helmetica.io/v1
+kind: InstanceRevision
+metadata:
+  name: openbao-575054097ed46993793f314edc7880050c8319593c99114cba1cb2abb3d3e0ec <i class="conum" data-value="1"></i><b>(1)</b>
+spec:
+  approvedAt: "2026-08-04T12:37:47Z" <i class="conum" data-value="2"></i><b>(2)</b>
+  ociUrl: oci://ghcr.io/openbao/charts/openbao
+  values:
+    csi:
+      agent:
+        enabled: false
+      enabled: false
+    global:
+      openshift: true
+    injector:
+      enabled: "false"
+    server:
+      authDelegator:
+        enabled: false
+      dataStorage:
+        size: 1Gi
+      image:
+        repository: openbao/openbao-ubi
+  version: 0.28.6@sha256:b3a8d99a56ffa36174b3848917ca849311f890d3bc2214245c88c270a54d0795 <i class="conum" data-value="3"></i><b>(3)</b></code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>The name of the snapshot is a hash of the URL, values, and version.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>The timestamp when the snapshot was approved.
+Can be empty if the snapshot was created but not approved yet.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>The OCI image digest of the service package that was used to create the snapshot.</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_change_ui"><a class="anchor" href="#_change_ui"></a>Change UI</h3>
+<div class="paragraph">
+<p>All personas are provided a UI to view the change history of a service instance.
+It allows diffing between snapshots, including their rendered Helm outputs, and shows the approval status of each snapshot.
+It allows approving snapshots and rolling back to previous snapshots.</p>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="../_images/change-track-ui.png" alt="PoC change tracking UI">
+</div>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination" data-pagefind-ignore>
+  <span class="prev"><a href="0005-package-format.html">ADR0005 - Service Package Format</a></span>
+  <span class="next"><a href="0007-helm-tooling.html">ADR0007 - Helm Tooling</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © VSHN 2026 – All Rights Reserved. <a href="https://legal.docs.vshn.ch/legal/privacy_policy_en.html">Privacy Policy</a>, <a href="https://vshn.ch/en/imprint/">Imprint</a>, and <a href="https://vshn.ch/en/contact/">Contact</a>.</p>
+</footer>
+<script src="../_/js/site-ea6a1a32.js"></script>
+<script async src="../_/js/vendor/highlight-38cd52df.js"></script>
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+});
+</script>
+  </body>
+</html>

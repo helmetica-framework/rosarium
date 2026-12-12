@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns/website#">
+  <head itemscope itemtype="http://schema.org/WebSite">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>ADR 0003 - Slapper Stdlib Loader :: Helmetica Docs</title>
+    <meta property="og:title" itemprop="name" content="ADR 0003 - Slapper Stdlib Loader">
+    <meta name="twitter:title" content="ADR 0003 - Slapper Stdlib Loader">
+    <link rel="canonical" href="https://docs.helmetica.io/adrs/archive/0003-stdlib-loader.html">
+    <meta property="og:url" content="https://docs.helmetica.io/adrs/archive/0003-stdlib-loader.html">
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../_/css/site-db8bacea.css">
+    <link rel="stylesheet" href="../../_/css/helmetica.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Helmetica Docs" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="vshn_ch">
+<meta property="og:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<link itemprop="image" href="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<meta name="twitter:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+    <meta property="og:locale" content="en_US" />
+    <script>var uiRootPath = '../../_'</script>
+    <script>var searchPagePath = 'search.html'</script>
+<script async src="https://plausible.io/js/pa-NojN8JyYTClesza6B7wiE.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<link rel="apple-touch-icon" sizes="152x152" href="/_/img/favicon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/_/img/favicon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/_/img/favicon-180x180.png">
+
+<link rel="icon" type="image/png" href="/_/img/favicon-196x196.png" sizes="196x196">
+<link rel="icon" type="image/png" href="/_/img/favicon-192x192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/_/img/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/_/img/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/_/img/favicon-32x32.png" sizes="32x32">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <div class="vshn_logo"></div>
+        <a href="https://docs.helmetica.io">Helmetica Docs
+          </a>
+      </div>
+      <button class="navbar-search-toggle" aria-label="Toggle search" aria-expanded="false" data-target="topbar-search">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </button>
+      <button class="navbar-burger" aria-label="Toggle navigation menu" aria-expanded="false" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-search" class="navbar-search">
+      <div class="search-field">
+        <input id="search-input" class="search-input" type="search" placeholder="Search" aria-label="Search">
+        <button type="submit" class="search-button" aria-label="Search">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+  <a class="navbar-link" href="#">VSHN</a>
+  <div class="navbar-dropdown">
+    <a class="navbar-item" target="_blank" href="https://www.vshn.ch/">Main website</a>
+    <a class="navbar-item" target="_blank" href="https://handbook.vshn.ch/">Handbook</a>
+    <a class="navbar-item" target="_blank" href="https://kb.vshn.ch/">Knowledge Base</a>
+    <a class="navbar-item" target="_blank" href="https://products.vshn.ch/">Products</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appuio.cloud/">APPUiO Cloud Docs</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appcat.ch/">AppCat Docs</a>
+    <a class="navbar-item" target="_blank" href="https://syn.tools/">Project Syn</a>
+    <a class="navbar-item" target="_blank" href="https://k8up.io/">K8up</a>
+  </div>
+</div>
+      </div>
+    </div>
+  </nav>
+</header><div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../index.html">Helmetica Framework</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../concepts.html">Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../architecture.html">Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../guidelines.html">Guidelines</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../reagents.html">Reagent catalogue</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle section"></button>
+    <a class="nav-link" href="../index.html">ADRs</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0005-package-format.html">ADR0005 - Service Package Format</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0006-change-tracking.html">ADR0006 - Change Tracking</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0007-helm-tooling.html">ADR0007 - Helm Tooling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0008-harness-depedencies.html">ADR0008 - Operator Harness / Dependencies Draft ADR</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0009-improve-wrapper-chart-ux.html">ADR0009 - Improve Wrapper Chart UX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0010-s3-bucket-provisioning.html">ADR0010 - S3 Bucket Provisioning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0011-crd-controller-architecture.html">ADR0011 - CRD Controller Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0012-testing.html">ADR0012 - Testing Concept</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0013-automatic-maintenance.html">ADR0013 - Automatic Service Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0014-billing-for-claims.html">ADR0014 - Billing for Claims</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0015-logging.html">ADR0015 - Logging</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0016-monitoring-alerting.html">ADR0016 - Monitoring and Alerting</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0017-nested-services.html">ADR0017 - Nested Services</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0018-custom-health-checks.html">ADR0018 - Custom Health Checks</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Helmetica Framework</span>
+  </div>
+  <ul class="components">
+    <li class="component-group"><span class="group-title">Framework</span>
+      <ul class="group-components">
+        <li class="component is-current"><a class="title" href="../../index.html">Helmetica Framework</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../reagents.html">Catalogue</a></li>
+        <li class="component"><a class="title" href="../../reagent-mariadb/index.html">MariaDB</a></li>
+        <li class="component"><a class="title" href="../../reagent-redis/index.html">Redis</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Building reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../azoth/index.html">Azoth</a></li>
+        <li class="component"><a class="title" href="../../cupel/index.html">Cupel</a></li>
+        <li class="component"><a class="title" href="../../ferment/index.html">Ferment</a></li>
+        <li class="component"><a class="title" href="../../transmuter/index.html">Transmuter</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Operators</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../adept/index.html">Adept</a></li>
+        <li class="component"><a class="title" href="../../aludel-cloudscale/index.html">Aludel cloudscale</a></li>
+        <li class="component"><a class="title" href="../../ampulla/index.html">Ampulla</a></li>
+        <li class="component"><a class="title" href="../../chrysopoeia/index.html">Chrysopoeia</a></li>
+        <li class="component"><a class="title" href="../../custos/index.html">Custos</a></li>
+        <li class="component"><a class="title" href="../../libra/index.html">Libra</a></li>
+        <li class="component"><a class="title" href="../../sigillum/index.html">Sigillum</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Platform</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../alembic/index.html">Alembic</a></li>
+        <li class="component"><a class="title" href="../../athanor/index.html">Athanor</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle" aria-label="Toggle sidebar"></button>
+  <a href="../../index.html" class="home-link" aria-label="Home"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">Helmetica Framework</a></li>
+    <li><a href="0003-stdlib-loader.html">ADR 0003 - Slapper Stdlib Loader</a></li>
+  </ul>
+</nav>
+  <div class="edit-this-page"><a href="https://github.com/helmetica-framework/rosarium/edit/main/docs/modules/ROOT/pages/adrs/archive/0003-stdlib-loader.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-pagefind-body>
+<h1 class="page" data-pagefind-meta="title">ADR 0003 - Slapper Stdlib Loader</h1>
+<div id="preamble">
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch meta-info-table">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Author</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simon Beck</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Owner</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Reviewers</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Created</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-06-15</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Updated</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-06-15</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Status</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="draft  status-macro">draft</span></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Tags</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">framework, framework-2-0, stdlib, crossplane, oci</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_summary"><a class="anchor" href="#_summary"></a>Summary</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Define how <code>slap</code> resolves, validates and consumes the Framework 2.0 stdlib of Crossplane pipeline functions. The stdlib is a versioned artifact (local directory or OCI image) loaded at convert time. It supplies the per-step function references, the per-step function inputs and the schema fragments that extend the generated XRD. Its resolved function set drives a generated Crossplane <code>Configuration</code> package meta.</p>
+</div>
+<div class="paragraph">
+<p>This ADR follows ADR 0001 (converter) and replaces the placeholder dummy-renderer behaviour described there for any kind the stdlib provides.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_context"><a class="anchor" href="#_context"></a>Context</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>ADR 0001 set the converter shape but left the framework-owned pipeline steps as in-tree dummy renderers. Extracting the framework-owned logic requires:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A declarative description of what the framework provides per step kind (function reference, version constraint, function input).</p>
+</li>
+<li>
+<p>A way to ship that description versioned and decoupled from <code>slap</code> releases, so service maintainers pin a stdlib release without rebuilding the CLI.</p>
+</li>
+<li>
+<p>A way to extend the maintainer&#8217;s XRD with framework-owned schema (for example <code>size</code>, <code>monitoring</code>) that lives next to the maintainer&#8217;s <code>service</code> definition.</p>
+</li>
+<li>
+<p>A way to derive the function dependency list for the generated package so the emitted <code>xpkg/</code> can be converted to a Crossplane package.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Constraints feeding the decision:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Maintainers are not Go developers and should not need to rebuild <code>slap</code> to update the stdlib.</p>
+</li>
+<li>
+<p>Must run offline once the stdlib has been fetched at least once (caching by digest).</p>
+</li>
+<li>
+<p>The converter must not silently overwrite maintainer schema with framework schema.</p>
+</li>
+<li>
+<p><code>meta.stdlib</code> is authored as an OCI reference in the <code>ServiceBundle</code> (see ADR 0001 <code>pkg/servicebundle.Meta</code>).</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_decision"><a class="anchor" href="#_decision"></a>Decision</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The stdlib is implemented under <code>pkg/converter/stdlib</code> and wired into <code>ServiceBundleConverter.Convert</code>. The implementation is anchored on the following decisions.</p>
+</div>
+<div class="sect2">
+<h3 id="_stdlib_manifest_is_a_versioned_typed_yaml"><a class="anchor" href="#_stdlib_manifest_is_a_versioned_typed_yaml"></a>Stdlib manifest is a versioned typed YAML</h3>
+<div class="paragraph">
+<p>Example layout:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">slaplib/
+├── stdlib.yaml
+├── schemas/
+│   ├── size.yaml
+│   └── monitoring.yaml
+└── templates/
+    ├── provisioning.kcl
+    ├── networking.kcl
+    ├── backup.kcl
+    ├── monitoring.kcl
+    └── maintenance.kcl</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Example <code>stdlib.yaml</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: slapper.appslap.io/v1alpha1            <i class="conum" data-value="1"></i><b>(1)</b>
+kind: Stdlib
+metadata:
+  name: slaplib
+  version: 0.0.2                                   <i class="conum" data-value="2"></i><b>(2)</b>
+steps:
+  - kind: provisioning                             <i class="conum" data-value="3"></i><b>(3)</b>
+    function:
+      name: xpkg.upbound.io/crossplane-contrib/function-kcl  <i class="conum" data-value="4"></i><b>(4)</b>
+      versionConstraint: "&gt;=v0.10.0"               <i class="conum" data-value="5"></i><b>(5)</b>
+    inputFile: templates/provisioning.kcl          <i class="conum" data-value="6"></i><b>(6)</b>
+  - kind: networking
+    function:
+      name: xpkg.upbound.io/crossplane-contrib/function-kcl
+      versionConstraint: "&gt;=v0.10.0"
+    inputFile: templates/networking.kcl
+  - kind: backup
+    function:
+      name: xpkg.upbound.io/crossplane-contrib/function-kcl
+      versionConstraint: "&gt;=v0.10.0"
+    inputFile: templates/backup.kcl
+  - kind: monitoring
+    function:
+      name: xpkg.upbound.io/crossplane-contrib/function-kcl
+      versionConstraint: "&gt;=v0.10.0"
+    inputFile: templates/monitoring.kcl
+  - kind: maintenance
+    function:
+      name: xpkg.upbound.io/crossplane-contrib/function-kcl
+      versionConstraint: "&gt;=v0.10.0"
+    inputFile: templates/maintenance.kcl
+schemaFragments:                                   <i class="conum" data-value="7"></i><b>(7)</b>
+  size: schemas/size.yaml                          <i class="conum" data-value="8"></i><b>(8)</b>
+  monitoring: schemas/monitoring.yaml</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Format version. <code>Validate</code> rejects anything other than <code>slapper.appslap.io/v1alpha1</code> / <code>Stdlib</code>.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Informational. The cache is keyed by the OCI descriptor digest, not by this field.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>One entry per <code>servicebundle.PipelineStepKind</code>. Duplicates fail validation.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>Crossplane Function package reference. Aggregated across all steps into the generated <code>crossplane.yaml</code>.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="5"></i><b>5</b></td>
+<td>Carried verbatim into <code>dependsOn[].version</code>. Conflicting constraints for the same function across steps fail conversion.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="6"></i><b>6</b></td>
+<td>Path to a file containing the function input.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="7"></i><b>7</b></td>
+<td>Optional. Each entry adds an OpenAPI v3 subtree under <code>spec.parameters.&lt;key&gt;</code> in the generated XRD.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="8"></i><b>8</b></td>
+<td>Path inside the artifact. Collisions with <code>service</code> or with another fragment key fail the conversion.</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Rationale: a typed manifest gives the loader something to validate before it touches the pipeline registry, and the <code>apiVersion</code>/<code>kind</code> pair lets us version the format independently from <code>slap</code> releases.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_tagged_union_source_local_path_or_oci_image"><a class="anchor" href="#_tagged_union_source_local_path_or_oci_image"></a>Tagged-union <code>Source</code>: Local path or OCI image</h3>
+<div class="paragraph">
+<p><code>stdlib.Source</code> is a tagged union with two concrete variants:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>LocalSource string</code>: a directory on disk. Used for development and tests.</p>
+</li>
+<li>
+<p><code>OCISource{Ref, CacheDir, PlainHTTP}</code>: an OCI image reference.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p><code>Load(ctx, src)</code> dispatches on the variant. Adding a new source (for example HTTP tarball, git) is additive: implement <code>source()</code> and a <code>loadX</code> function.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_oci_loader_uses_go_containerregistry_with_a_digest_keyed_cache"><a class="anchor" href="#_oci_loader_uses_go_containerregistry_with_a_digest_keyed_cache"></a>OCI loader uses go-containerregistry with a digest-keyed cache</h3>
+<div class="paragraph">
+<p>The OCI loader uses <code>go-containerregistry</code> and reads the default Docker authentication.</p>
+</div>
+<div class="paragraph">
+<p>Resolution path:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>If <code>Ref</code> carries a digest and <code>&lt;cacheDir&gt;/&lt;registry&gt;/&lt;repo&gt;/&lt;digest&gt;/stdlib.yaml</code> exists, load from cache.</p>
+</li>
+<li>
+<p>Otherwise <code>crane.Head</code> resolves the tag to a digest, and the cache layout is consulted again.</p>
+</li>
+<li>
+<p>On miss: <code>crane.Pull</code> into a temp dir under the repo cache root, then atomic rename into <code>&lt;digest&gt;/</code>.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Tar extraction (<code>untar</code>) rejects absolute paths and <code>..</code> traversal, and silently skips symlinks, hardlinks, char/block devices and FIFOs. Only regular files and directories are written.</p>
+</div>
+<div class="paragraph">
+<p><code>DefaultCacheDir()</code> returns <code>&lt;user-cache&gt;/slapper/stdlib</code>.</p>
+</div>
+<div class="paragraph">
+<p>Rationale: digest-keyed caching avoids excessive pulling and makes subsequent conversions reproducible. Tar hardening is mandatory because we extract third-party artifacts.</p>
+</div>
+<div class="paragraph">
+<p>We chose <code>go-containerregistry</code> over <code>oras-go</code> because the prior <code>oras</code> integration was very opinionated about the structure of image layers.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_stdlib_renderer_overrides_the_in_tree_dummy"><a class="anchor" href="#_stdlib_renderer_overrides_the_in_tree_dummy"></a>Stdlib renderer overrides the in-tree dummy</h3>
+<div class="paragraph">
+<p>The stdlib renderer transparently replaces the in-tree <code>dummyRenderer</code> for each kind. Dummies remain only for kinds the stdlib does not provide and as the no-stdlib fallback.</p>
+</div>
+<div class="paragraph">
+<p>The renderer reads <code>entry.InputFile</code> and emits the composition step as:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">step: &lt;kind&gt;
+functionRef:
+  name: &lt;pipeline.DeriveFunctionName(entry.Function.Name)&gt;
+input: &lt;decoded YAML&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The function input is embedded as a nested object (what Crossplane&#8217;s runtime expects), not as a raw string. Each function will have its own input object schema.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_schema_fragments_merge_into_the_xrds_parameters"><a class="anchor" href="#_schema_fragments_merge_into_the_xrds_parameters"></a>Schema fragments merge into the XRD&#8217;s parameters</h3>
+<div class="paragraph">
+<p>After XRD generation, it&#8217;s possible to inject additional changes into the XRD.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Collisions between fragments, or with <code>service</code>, fail the conversion. No silent overwrite.</p>
+</li>
+<li>
+<p>Multi-version XRDs are not supported (also a Crossplane limitation).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Rationale: this keeps the maintainer&#8217;s service-specific schema cleanly separated from framework-owned schema and makes drift between the two structurally visible.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_function_dependencies_drive_a_crossplane_configuration_meta"><a class="anchor" href="#_function_dependencies_drive_a_crossplane_configuration_meta"></a>Function dependencies drive a Crossplane <code>Configuration</code> meta</h3>
+<div class="paragraph">
+<p>The converter creates a <code>crossplane.yaml</code> so the rendered artifacts can be converted to a valid Crossplane package.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: meta.pkg.crossplane.io/v1
+kind: Configuration
+metadata:
+  name: &lt;bundle.meta.name&gt;
+spec:
+  dependsOn:
+    - function: &lt;name&gt;
+      version: &lt;versionConstraint&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Written as <code>&lt;output&gt;/crossplane.yaml</code>, alongside <code>xrd.yaml</code> and <code>composition.yaml</code>.</p>
+</div>
+<div class="paragraph">
+<p>Conflicting version constraints for the same function across steps are a hard error rather than a best-effort merge. They will need explicit resolution from the service maintainer.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_cli_flags_and_source_precedence"><a class="anchor" href="#_cli_flags_and_source_precedence"></a>CLI flags and source precedence</h3>
+<div class="paragraph">
+<p><code>slap convert</code> exposes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>--stdlib-path,-p</code>: load stdlib from a local directory (development override).</p>
+</li>
+<li>
+<p><code>--no-stdlib</code>: skip stdlib resolution entirely. In-tree dummies are used; no <code>crossplane.yaml</code> is emitted. Logs a <code>Warn</code> if <code>meta.stdlib</code> is set so the maintainer notices the suppression.</p>
+</li>
+<li>
+<p><code>--stdlib-cache-dir,-d</code>: OCI cache root, default <code>stdlib.DefaultCacheDir()</code>.</p>
+</li>
+<li>
+<p><code>--output,-o</code>: output directory, default <code>xpkg/</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Source precedence: <code>--no-stdlib</code> &gt; <code>--stdlib-path</code> &gt; <code>meta.stdlib</code> &gt; none. <code>--no-stdlib</code> and <code>--stdlib-path</code> are mutually exclusive. The converter forwards <code>cmd.Context()</code> into the loader so OCI pulls honour cancellation and deadlines.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_consequences"><a class="anchor" href="#_consequences"></a>Consequences</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Positive:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Stdlib is shipped independently of <code>slap</code>. Maintainers pin <code>meta.stdlib</code> to an OCI tag or digest; updating the framework does not require a CLI release.</p>
+</li>
+<li>
+<p>Digest-keyed cache makes repeat conversions offline, fast and reproducible. CI configures <code>--stdlib-cache-dir</code> once and benefits across runs.</p>
+</li>
+<li>
+<p>Stdlib + custom function references collapse into a single <code>Configuration</code> meta, so the emitted <code>xpkg/</code> is convertable into a Crossplane package without hand-maintaining <code>crossplane.yaml</code>.</p>
+</li>
+<li>
+<p>Schema-fragment collisions surface at convert time instead of silently overwriting maintainer schema or, worse, failing later at XRD admission.</p>
+</li>
+<li>
+<p>Source tagged union makes new resolution backends additive (HTTP tarball, git, etc.).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Negative / neutral:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>OCI resolution trusts the registry&#8217;s tag→digest mapping at <code>HEAD</code> time. There is no signature or attestation verification on the pulled artifact yet; integrity rests on registry TLS and (when used) digest-pinned refs.</p>
+</li>
+<li>
+<p><code>--no-stdlib</code> skips Configuration meta emission entirely. The resulting <code>xpkg/</code> is not a valid Crossplane package; the flag is documented as a debugging escape hatch only.</p>
+</li>
+<li>
+<p>Stdlib step inputs are YAML documents and are embedded as nested objects. Non-YAML payloads (for example raw KCL source) must be wrapped by the manifest author into a YAML envelope.</p>
+</li>
+<li>
+<p><code>BuildDependencies</code> errors on conflicting version constraints; it does not attempt constraint intersection. Resolving the constraint against a real package manager (constraint solving, install) is out of scope and left to Crossplane.</p>
+</li>
+<li>
+<p>Multi-version XRDs are not supported by <code>MergeFrameworkFragments</code>. Adding a second version requires extending the merge logic.</p>
+</li>
+<li>
+<p><code>PlansSection</code> in the manifest is a stub. Default plans are not yet wired into the generated XRD; a follow-up will decide whether the stdlib owns plan defaults or the bundle does.</p>
+</li>
+<li>
+<p>Tar extraction skips symlinks/hardlinks/devices unconditionally. Viable for our use-case.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © VSHN 2026 – All Rights Reserved. <a href="https://legal.docs.vshn.ch/legal/privacy_policy_en.html">Privacy Policy</a>, <a href="https://vshn.ch/en/imprint/">Imprint</a>, and <a href="https://vshn.ch/en/contact/">Contact</a>.</p>
+</footer>
+<script src="../../_/js/site-ea6a1a32.js"></script>
+<script async src="../../_/js/vendor/highlight-38cd52df.js"></script>
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+});
+</script>
+  </body>
+</html>

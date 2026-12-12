@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns/website#">
+  <head itemscope itemtype="http://schema.org/WebSite">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>ADR0005 - Service Package Format :: Helmetica Docs</title>
+    <meta property="og:title" itemprop="name" content="ADR0005 - Service Package Format">
+    <meta name="twitter:title" content="ADR0005 - Service Package Format">
+    <link rel="canonical" href="https://docs.helmetica.io/adrs/0005-package-format.html">
+    <meta property="og:url" content="https://docs.helmetica.io/adrs/0005-package-format.html">
+    <link rel="prev" href="index.html">
+    <link rel="next" href="0006-change-tracking.html">
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../_/css/site-db8bacea.css">
+    <link rel="stylesheet" href="../_/css/helmetica.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Helmetica Docs" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="vshn_ch">
+<meta property="og:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<link itemprop="image" href="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<meta name="twitter:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+    <meta property="og:locale" content="en_US" />
+    <script>var uiRootPath = '../_'</script>
+    <script>var searchPagePath = 'search.html'</script>
+<script async src="https://plausible.io/js/pa-NojN8JyYTClesza6B7wiE.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<link rel="apple-touch-icon" sizes="152x152" href="/_/img/favicon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/_/img/favicon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/_/img/favicon-180x180.png">
+
+<link rel="icon" type="image/png" href="/_/img/favicon-196x196.png" sizes="196x196">
+<link rel="icon" type="image/png" href="/_/img/favicon-192x192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/_/img/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/_/img/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/_/img/favicon-32x32.png" sizes="32x32">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <div class="vshn_logo"></div>
+        <a href="https://docs.helmetica.io">Helmetica Docs
+          </a>
+      </div>
+      <button class="navbar-search-toggle" aria-label="Toggle search" aria-expanded="false" data-target="topbar-search">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </button>
+      <button class="navbar-burger" aria-label="Toggle navigation menu" aria-expanded="false" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-search" class="navbar-search">
+      <div class="search-field">
+        <input id="search-input" class="search-input" type="search" placeholder="Search" aria-label="Search">
+        <button type="submit" class="search-button" aria-label="Search">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+  <a class="navbar-link" href="#">VSHN</a>
+  <div class="navbar-dropdown">
+    <a class="navbar-item" target="_blank" href="https://www.vshn.ch/">Main website</a>
+    <a class="navbar-item" target="_blank" href="https://handbook.vshn.ch/">Handbook</a>
+    <a class="navbar-item" target="_blank" href="https://kb.vshn.ch/">Knowledge Base</a>
+    <a class="navbar-item" target="_blank" href="https://products.vshn.ch/">Products</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appuio.cloud/">APPUiO Cloud Docs</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appcat.ch/">AppCat Docs</a>
+    <a class="navbar-item" target="_blank" href="https://syn.tools/">Project Syn</a>
+    <a class="navbar-item" target="_blank" href="https://k8up.io/">K8up</a>
+  </div>
+</div>
+      </div>
+    </div>
+  </nav>
+</header><div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Helmetica Framework</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../concepts.html">Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../architecture.html">Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guidelines.html">Guidelines</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../reagents.html">Reagent catalogue</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle section"></button>
+    <a class="nav-link" href="index.html">ADRs</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="0005-package-format.html">ADR0005 - Service Package Format</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0006-change-tracking.html">ADR0006 - Change Tracking</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0007-helm-tooling.html">ADR0007 - Helm Tooling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0008-harness-depedencies.html">ADR0008 - Operator Harness / Dependencies Draft ADR</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0009-improve-wrapper-chart-ux.html">ADR0009 - Improve Wrapper Chart UX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0010-s3-bucket-provisioning.html">ADR0010 - S3 Bucket Provisioning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0011-crd-controller-architecture.html">ADR0011 - CRD Controller Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0012-testing.html">ADR0012 - Testing Concept</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0013-automatic-maintenance.html">ADR0013 - Automatic Service Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0014-billing-for-claims.html">ADR0014 - Billing for Claims</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0015-logging.html">ADR0015 - Logging</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0016-monitoring-alerting.html">ADR0016 - Monitoring and Alerting</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0017-nested-services.html">ADR0017 - Nested Services</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0018-custom-health-checks.html">ADR0018 - Custom Health Checks</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Helmetica Framework</span>
+  </div>
+  <ul class="components">
+    <li class="component-group"><span class="group-title">Framework</span>
+      <ul class="group-components">
+        <li class="component is-current"><a class="title" href="../index.html">Helmetica Framework</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../reagents.html">Catalogue</a></li>
+        <li class="component"><a class="title" href="../reagent-mariadb/index.html">MariaDB</a></li>
+        <li class="component"><a class="title" href="../reagent-redis/index.html">Redis</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Building reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../azoth/index.html">Azoth</a></li>
+        <li class="component"><a class="title" href="../cupel/index.html">Cupel</a></li>
+        <li class="component"><a class="title" href="../ferment/index.html">Ferment</a></li>
+        <li class="component"><a class="title" href="../transmuter/index.html">Transmuter</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Operators</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../adept/index.html">Adept</a></li>
+        <li class="component"><a class="title" href="../aludel-cloudscale/index.html">Aludel cloudscale</a></li>
+        <li class="component"><a class="title" href="../ampulla/index.html">Ampulla</a></li>
+        <li class="component"><a class="title" href="../chrysopoeia/index.html">Chrysopoeia</a></li>
+        <li class="component"><a class="title" href="../custos/index.html">Custos</a></li>
+        <li class="component"><a class="title" href="../libra/index.html">Libra</a></li>
+        <li class="component"><a class="title" href="../sigillum/index.html">Sigillum</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Platform</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../alembic/index.html">Alembic</a></li>
+        <li class="component"><a class="title" href="../athanor/index.html">Athanor</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle" aria-label="Toggle sidebar"></button>
+  <a href="../index.html" class="home-link" aria-label="Home"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Helmetica Framework</a></li>
+    <li><a href="index.html">ADRs</a></li>
+    <li><a href="0005-package-format.html">ADR0005 - Service Package Format</a></li>
+  </ul>
+</nav>
+  <div class="edit-this-page"><a href="https://github.com/helmetica-framework/rosarium/edit/main/docs/modules/ROOT/pages/adrs/0005-package-format.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-pagefind-body>
+<h1 class="page" data-pagefind-meta="title">ADR0005 - Service Package Format</h1>
+<div id="preamble">
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch meta-info-table">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Author</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sebastian Widmer</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Owner</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Reviewers</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Created</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-08-12</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Updated</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Status</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="draft  status-macro">draft</span></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Tags</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">framework, framework-2-0, helm, crossplane, package, distribution</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_problem_statement"><a class="anchor" href="#_problem_statement"></a>Problem Statement</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Framework 1.0 made it very hard to bring in new services into the framework.
+Service maintainers had to touch the framework codebase and make changes to it in order to add their service.
+All services were bundled into a single Crossplane function and could only be released all together.
+Changes between releases are very intransparent and error prone.</p>
+</div>
+<div class="paragraph">
+<p>Service maintainers need to be able to bring their services into the framework without having to touch the framework codebase.
+This requires a well defined package format or API that allows service maintainers to package their services and distribute them to the framework.
+The framework should allow service maintainers to bring in their existing service packages and release them independently of the framework and other services.</p>
+</div>
+<div class="paragraph">
+<p>We should have full visibility into the changes during development and before, during and after a release of a service package.
+We should be able to do tiered releases of services and the framework.
+Most of our customers have a test cluster and/or test services that are on a different release cycle than the production services.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_high_level_goals"><a class="anchor" href="#_high_level_goals"></a>High level goals</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Allow service maintainers to bring their services into the framework without having to touch the framework codebase</p>
+</li>
+<li>
+<p>Allow service maintainers to bring in their existing service packages</p>
+</li>
+<li>
+<p>Services can be released independently of the framework and other services</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Reduce release blast radius</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Reduce friction for service maintainers</p>
+</li>
+<li>
+<p>Keep "Googleability" and familiarity in mind</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_proposals"><a class="anchor" href="#_proposals"></a>Proposals</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_helm_packages"><a class="anchor" href="#_helm_packages"></a>Helm Packages</h3>
+<div class="paragraph">
+<p>We use Helm as the package format for services.
+Additional metadata is added to the Helm chart to allow the framework to understand the service and its requirements.</p>
+</div>
+<div class="paragraph">
+<p>The values.yaml file is used to define the service API and is rendered into a Claim CRD by the framework.</p>
+</div>
+<div class="listingblock">
+<div class="title">Chart example</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">--- # Chart.yaml
+apiVersion: v2
+name: VSHN Redis
+
+type: application
+
+version: 3.1.0
+appVersion: 1.31.2
+
+annotations:
+  crd.bundle.helmetica.io/kind: "VSHNRedis"
+  crd.bundle.helmetica.io/plural: "vshnredises"
+--- # values.yaml
+'#replicaCount':
+  description: Number of Redis replicas
+  enum: [1, 3]
+replicaCount: 1
+--- # resulting Claim CR
+apiVersion: v3.vshnredis.helmetica-bundles.io/bundle
+kind: VSHNRedis
+spec:
+  version: 3.1.0
+  values:
+    replicaCount: 3</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Multiple versions of a service can be released and maintained independently.</p>
+</div>
+<div class="paragraph">
+<p>Breaking changes to the service API are handled by including the major version in the group of the Claim CRD.
+The tooling would validate that no breaking changes are made to the service API between minor and patch versions of the same major version.</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Example of breaking change to the service API:</p>
+</li>
+</ol>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>vshnpostgres:v1.3.4
+vshnpostgres:v1.3.5
+vshnpostgres:v1.4.0
+vshnpostgres:v1.4.1 -&gt; {apiVersion: v1.vshnpostgres.helmetica-bundles.io/bundle}
+vshnpostgres:v2.0.0
+vshnpostgres:v2.0.1 -&gt; {apiVersion: v2.vshnpostgres.helmetica-bundles.io/bundle}
+vshnkafka:v2.2.3 -&gt; {apiVersion: v2.vshnkafka.helmetica-bundles.io/bundle}
+vshnkafka:v3.0.0 -&gt; {apiVersion: v3.vshnkafka.helmetica-bundles.io/bundle}</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The tooling exposes the available versions of a service and allows the service operator to choose which version to use for a service instance.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_crossplane_packages"><a class="anchor" href="#_crossplane_packages"></a>Crossplane Packages</h3>
+<div class="paragraph">
+<p>Services are packaged and distributed as independent Crossplane packages.</p>
+</div>
+<div class="paragraph">
+<p>Crossplane since 2.x is basically controller-runtime but with a GRPC based plugin system instead of Go written reconciler code.
+This base design would fit our needs somewhat well.
+The service maintainers would use KCL to define their service.
+In most cases the KCL would wrap a Helm chart.</p>
+</div>
+<div class="paragraph">
+<p>Crossplane has a huge learning curve and is not as widely used as Helm.
+It is much more flexible than Helm but the flexibility also allows for more mistakes and misconfigurations.
+Their documentation is utter garbage and the tooling is not very user friendly in general.
+The author has a strong dislike for Crossplane and would not recommend it to anyone.
+Some of our partners also expressed a dislike for Crossplane and would not want to use it inside or outside of the framework.
+It&#8217;s mostly a black box and it would be hard to have many revisions of the services and diffing between them.</p>
+</div>
+<div class="paragraph">
+<p>We in the past made the experience of Crossplane having trouble scaling with many Kubernetes manifests.
+This might have improved with Crossplane 2.x but we have not sufficiently tested it yet.</p>
+</div>
+<div class="paragraph">
+<p>Due to all of the above reasons we decided to not test Crossplane as a package format for services.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_project_syn_components"><a class="anchor" href="#_project_syn_components"></a>Project Syn Components</h3>
+<div class="paragraph">
+<p>Project Syn is a well established tool at VSHN and is used to package and distribute many of our internal services.
+It keeps an inventory of all the components and allows to independently release and maintain them.
+It has native multi-tenancy and support for Helm and multiple renderers.</p>
+</div>
+<div class="paragraph">
+<p>Changes are rolled out on a pull principle and it might be hard to exactly know the rollout state of a service.
+Everything needs to be tracked in a Git repository.</p>
+</div>
+<div class="paragraph">
+<p>Catalog compiles don&#8217;t scale super well with many components and we would need to have some adapters between self-service APIs and the Git repository.</p>
+</div>
+<div class="paragraph">
+<p>Project Syn does not help with building Kubernetes CRDs/APIs for the services.</p>
+</div>
+<div class="paragraph">
+<p>Project Syn is too static for our needs and we would need to build a lot of tooling around it to make it work for us.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_decision"><a class="anchor" href="#_decision"></a>Decision</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We will use Helm as the package format for services.</p>
+</div>
+<div class="paragraph">
+<p>It is widely used and well known in the Kubernetes ecosystem.
+It has very good controllers and tooling and is well supported by the community.</p>
+</div>
+<div class="paragraph">
+<p>It is very transparent.
+Changes can be previewed with <code>helm template</code> and diffed with <code>helm diff</code>.</p>
+</div>
+</div>
+</div>
+<nav class="pagination" data-pagefind-ignore>
+  <span class="prev"><a href="index.html">ADRs</a></span>
+  <span class="next"><a href="0006-change-tracking.html">ADR0006 - Change Tracking</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © VSHN 2026 – All Rights Reserved. <a href="https://legal.docs.vshn.ch/legal/privacy_policy_en.html">Privacy Policy</a>, <a href="https://vshn.ch/en/imprint/">Imprint</a>, and <a href="https://vshn.ch/en/contact/">Contact</a>.</p>
+</footer>
+<script src="../_/js/site-ea6a1a32.js"></script>
+<script async src="../_/js/vendor/highlight-38cd52df.js"></script>
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+});
+</script>
+  </body>
+</html>

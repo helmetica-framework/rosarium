@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns/website#">
+  <head itemscope itemtype="http://schema.org/WebSite">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>ADR 0001 - AppCat Framework 2.0: ServiceBundle to Crossplane Converter (Slapper) :: Helmetica Docs</title>
+    <meta property="og:title" itemprop="name" content="ADR 0001 - AppCat Framework 2.0: ServiceBundle to Crossplane Converter (Slapper)">
+    <meta name="twitter:title" content="ADR 0001 - AppCat Framework 2.0: ServiceBundle to Crossplane Converter (Slapper)">
+    <link rel="canonical" href="https://docs.helmetica.io/adrs/archive/0001-api-converter.html">
+    <meta property="og:url" content="https://docs.helmetica.io/adrs/archive/0001-api-converter.html">
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../_/css/site-db8bacea.css">
+    <link rel="stylesheet" href="../../_/css/helmetica.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Helmetica Docs" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="vshn_ch">
+<meta property="og:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<link itemprop="image" href="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<meta name="twitter:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+    <meta property="og:locale" content="en_US" />
+    <script>var uiRootPath = '../../_'</script>
+    <script>var searchPagePath = 'search.html'</script>
+<script async src="https://plausible.io/js/pa-NojN8JyYTClesza6B7wiE.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<link rel="apple-touch-icon" sizes="152x152" href="/_/img/favicon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/_/img/favicon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/_/img/favicon-180x180.png">
+
+<link rel="icon" type="image/png" href="/_/img/favicon-196x196.png" sizes="196x196">
+<link rel="icon" type="image/png" href="/_/img/favicon-192x192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/_/img/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/_/img/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/_/img/favicon-32x32.png" sizes="32x32">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <div class="vshn_logo"></div>
+        <a href="https://docs.helmetica.io">Helmetica Docs
+          </a>
+      </div>
+      <button class="navbar-search-toggle" aria-label="Toggle search" aria-expanded="false" data-target="topbar-search">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </button>
+      <button class="navbar-burger" aria-label="Toggle navigation menu" aria-expanded="false" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-search" class="navbar-search">
+      <div class="search-field">
+        <input id="search-input" class="search-input" type="search" placeholder="Search" aria-label="Search">
+        <button type="submit" class="search-button" aria-label="Search">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+  <a class="navbar-link" href="#">VSHN</a>
+  <div class="navbar-dropdown">
+    <a class="navbar-item" target="_blank" href="https://www.vshn.ch/">Main website</a>
+    <a class="navbar-item" target="_blank" href="https://handbook.vshn.ch/">Handbook</a>
+    <a class="navbar-item" target="_blank" href="https://kb.vshn.ch/">Knowledge Base</a>
+    <a class="navbar-item" target="_blank" href="https://products.vshn.ch/">Products</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appuio.cloud/">APPUiO Cloud Docs</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appcat.ch/">AppCat Docs</a>
+    <a class="navbar-item" target="_blank" href="https://syn.tools/">Project Syn</a>
+    <a class="navbar-item" target="_blank" href="https://k8up.io/">K8up</a>
+  </div>
+</div>
+      </div>
+    </div>
+  </nav>
+</header><div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../index.html">Helmetica Framework</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../concepts.html">Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../architecture.html">Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../guidelines.html">Guidelines</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../reagents.html">Reagent catalogue</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle section"></button>
+    <a class="nav-link" href="../index.html">ADRs</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0005-package-format.html">ADR0005 - Service Package Format</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0006-change-tracking.html">ADR0006 - Change Tracking</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0007-helm-tooling.html">ADR0007 - Helm Tooling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0008-harness-depedencies.html">ADR0008 - Operator Harness / Dependencies Draft ADR</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0009-improve-wrapper-chart-ux.html">ADR0009 - Improve Wrapper Chart UX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0010-s3-bucket-provisioning.html">ADR0010 - S3 Bucket Provisioning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0011-crd-controller-architecture.html">ADR0011 - CRD Controller Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0012-testing.html">ADR0012 - Testing Concept</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0013-automatic-maintenance.html">ADR0013 - Automatic Service Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0014-billing-for-claims.html">ADR0014 - Billing for Claims</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0015-logging.html">ADR0015 - Logging</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0016-monitoring-alerting.html">ADR0016 - Monitoring and Alerting</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0017-nested-services.html">ADR0017 - Nested Services</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0018-custom-health-checks.html">ADR0018 - Custom Health Checks</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Helmetica Framework</span>
+  </div>
+  <ul class="components">
+    <li class="component-group"><span class="group-title">Framework</span>
+      <ul class="group-components">
+        <li class="component is-current"><a class="title" href="../../index.html">Helmetica Framework</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../reagents.html">Catalogue</a></li>
+        <li class="component"><a class="title" href="../../reagent-mariadb/index.html">MariaDB</a></li>
+        <li class="component"><a class="title" href="../../reagent-redis/index.html">Redis</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Building reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../azoth/index.html">Azoth</a></li>
+        <li class="component"><a class="title" href="../../cupel/index.html">Cupel</a></li>
+        <li class="component"><a class="title" href="../../ferment/index.html">Ferment</a></li>
+        <li class="component"><a class="title" href="../../transmuter/index.html">Transmuter</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Operators</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../adept/index.html">Adept</a></li>
+        <li class="component"><a class="title" href="../../aludel-cloudscale/index.html">Aludel cloudscale</a></li>
+        <li class="component"><a class="title" href="../../ampulla/index.html">Ampulla</a></li>
+        <li class="component"><a class="title" href="../../chrysopoeia/index.html">Chrysopoeia</a></li>
+        <li class="component"><a class="title" href="../../custos/index.html">Custos</a></li>
+        <li class="component"><a class="title" href="../../libra/index.html">Libra</a></li>
+        <li class="component"><a class="title" href="../../sigillum/index.html">Sigillum</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Platform</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../alembic/index.html">Alembic</a></li>
+        <li class="component"><a class="title" href="../../athanor/index.html">Athanor</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle" aria-label="Toggle sidebar"></button>
+  <a href="../../index.html" class="home-link" aria-label="Home"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">Helmetica Framework</a></li>
+    <li><a href="0001-api-converter.html">ADR 0001 - AppCat Framework 2.0: ServiceBundle to Crossplane Converter (Slapper)</a></li>
+  </ul>
+</nav>
+  <div class="edit-this-page"><a href="https://github.com/helmetica-framework/rosarium/edit/main/docs/modules/ROOT/pages/adrs/archive/0001-api-converter.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-pagefind-body>
+<h1 class="page" data-pagefind-meta="title">ADR 0001 - AppCat Framework 2.0: ServiceBundle to Crossplane Converter (Slapper)</h1>
+<div id="preamble">
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch meta-info-table">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Author</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simon Beck</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Owner</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Reviewers</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Created</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-06-05</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Updated</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-06-15</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Status</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="draft  status-macro">draft</span></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Tags</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">framework, framework-2-0, converter, crossplane</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_summary"><a class="anchor" href="#_summary"></a>Summary</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Introduce <code>slap</code>, a small Go CLI that converts a single maintainer-authored <code>ServiceBundle</code> YAML into a Crossplane v2 <code>CompositeResourceDefinition</code> and a Crossplane <code>Composition</code>, replacing the current monorepo function approach.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_context"><a class="anchor" href="#_context"></a>Context</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>AppCat services today require maintainers to write the deploymet and operation logic in a single huge go Crossplane function. The Framework 2.0 effort wants a single declarative input per service, and a separate, versioned "stdlib" of Crossplane pipeline functions that each make up the Crossplane compositions.</p>
+</div>
+<div class="paragraph">
+<p>Constraints feeding the decision:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Crossplane v2 introduced namespaced XRDs (no separate Claim resource). The framework targets v2.</p>
+</li>
+<li>
+<p>Service maintainers are not Go developers; the input format must be YAML and authorable without codegen.</p>
+</li>
+<li>
+<p>Schema authoring in raw OpenAPI v3 is verbose and error-prone; kro&#8217;s <code>SimpleSchema</code> already solves this for the kro project and produces a valid OpenAPI v3 subschema.</p>
+</li>
+<li>
+<p>The stdlib of pipeline functions (provisioning, networking, backup, monitoring, maintenance) is shipped out-of-tree as a versioned artifact; the converter must be able to resolve and load it (see ADR 0002). Custom steps remain supported so maintainers can extract new functions for the stdlib.</p>
+</li>
+<li>
+<p>Composition pipelines mix framework-owned steps (the stdlib) with per-service custom steps. Both must coexist in one declarative pipeline.</p>
+</li>
+<li>
+<p>Crossplane&#8217;s XRD controller auto injects standard XR <code>spec</code>/<code>status</code> fields when generating the CRD, but only those it considers standard. Fields written by composition functions (for example <code>status.ready</code>) are <strong>not</strong> auto injected and the SSA typed-patch path rejects them unless declared.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_decision"><a class="anchor" href="#_decision"></a>Decision</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We will introduce a Go CLI <code>slap</code> (package: <code>github.com/vshn/slapper</code>) that takes a single <code>ServiceBundle</code> YAML and emits an XRD plus a Composition under <code>xpkg/</code>.</p>
+</div>
+<div class="paragraph">
+<p>The implementation is anchored on the following decisions.</p>
+</div>
+<div class="sect2">
+<h3 id="_servicebundle_as_the_single_declarative_input"><a class="anchor" href="#_servicebundle_as_the_single_declarative_input"></a>ServiceBundle as the single declarative input</h3>
+<div class="paragraph">
+<p>We define one Go-typed YAML schema (<code>pkg/servicebundle.ServiceBundle</code>) with a small set of top-level stanzas: <code>meta</code>, <code>claim</code>, <code>renderer</code>, <code>pipeline</code>, <code>credentials</code>, <code>plans</code>. Maintainers author this once; the converter derives everything else.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_kro_simpleschema_for_service_specific_parameters"><a class="anchor" href="#_kro_simpleschema_for_service_specific_parameters"></a>kro SimpleSchema for service-specific parameters</h3>
+<div class="paragraph">
+<p>We will embed the maintainer&#8217;s service-specific parameter schema as a kro <code>SimpleSchema</code> fragment under <code>claim.simpleSchema</code>. The converter expands it into an OpenAPI v3 subtree and adds it under <code>spec.parameters.service</code> in the generated XRD. Framework-owned fields (<code>plan</code>, <code>instances</code>, <code>maintenance</code>) sit alongside it under <code>spec.parameters</code> and are owned by the framework, not the maintainer.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_tagged_unions_for_api_schema"><a class="anchor" href="#_tagged_unions_for_api_schema"></a>Tagged unions for API schema</h3>
+<div class="paragraph">
+<p><a href="https://danielmschmidt.de/posts/2024-07-22-discriminated-union-pattern-in-go/">The Tagged Union pattern</a> is a pattern where the right Go structs are loaded according to a so called discriminator/tag.
+This is useful to model an API in Go, without having a single huge Go struct.</p>
+</div>
+<div class="paragraph">
+<p><code>Renderer</code>, <code>PipelineStep</code> and <code>CredentialValue</code> are each modelled as a tagged union: a single discriminator field on the YAML side (<code>type</code>, <code>kind</code>, <code>source</code>), backed in Go by an <code>interface</code> (<code>RendererSourceSpec</code>, <code>StepSpec</code>, <code>CredentialSpec</code>).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_pipeline_renderer_registry_with_dummy_placeholders"><a class="anchor" href="#_pipeline_renderer_registry_with_dummy_placeholders"></a>Pipeline renderer registry with dummy placeholders</h3>
+<div class="paragraph">
+<p><code>registerDefaults()</code> populates the registry with a <code>dummyRenderer</code> for each built-in kind that emits a <code>function-kcl</code> step writing a placeholder <code>ConfigMap</code>. The <code>customRenderer</code> is permanent and passes the maintainer&#8217;s custom function reference through. Dummies are overridden at convert time by stdlib-supplied renderers when a stdlib source is configured (see ADR 0002).</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_minimal_xr_status_stub_plus_explicit_status_ready"><a class="anchor" href="#_minimal_xr_status_stub_plus_explicit_status_ready"></a>Minimal XR status stub plus explicit <code>status.ready</code></h3>
+<div class="paragraph">
+<p>The XRD&#8217;s <code>openAPIV3Schema.properties.status</code> is left as <code>{ type: object, x-kubernetes-preserve-unknown-fields: true }</code> so Crossplane can auto inject <code>conditions</code>, <code>connectionDetails</code>, etc. into the materialised CRD. We additionally declare <code>status.ready: boolean</code> because (a) Crossplane does not auto inject it and (b) the SSA typed-patch path rejects undeclared status fields written by composition functions.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_crossplane_v2_namespaced_xrd"><a class="anchor" href="#_crossplane_v2_namespaced_xrd"></a>Crossplane v2 namespaced XRD</h3>
+<div class="paragraph">
+<p>The XRDs are namespaced only.
+Crossplane will not set <code>offered</code> to true.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_consequences"><a class="anchor" href="#_consequences"></a>Consequences</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Positive:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Maintainers write one YAML per service. Kind/plural/schema drift between XRD and Composition is structurally impossible: both are derived from the same source.</p>
+</li>
+<li>
+<p>Non-Go authors can express the service-specific schema in kro SimpleSchema rather than raw OpenAPI v3.</p>
+</li>
+<li>
+<p>New renderer variants, step kinds and credential sources are additive: register a factory, no parser changes. Built-in kinds can be replaced one-by-one as the stdlib materialises real implementations.</p>
+</li>
+<li>
+<p>The CLI is intentionally small (cobra + slog + yaml + kro simpleschema). The full converter compiles and runs without a Crossplane installation, so it is usable in CI and pre-commit.</p>
+</li>
+<li>
+<p>Structured <code>log/slog</code> output at <code>--verbosity</code> (default Info, Debug at <code>-4</code>) gives maintainers a deterministic trace of derived names, schema expansion and per-step renderer dispatch when something looks wrong.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Negative / neutral:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Tagged-union encoding means every new <code>Renderer</code>/<code>PipelineStep</code>/<code>CredentialValue</code> variant requires a new Go struct, factory and unit test.</p>
+</li>
+<li>
+<p>The placeholder dummy renderers emit valid-but-meaningless KCL ConfigMaps. With <code>--no-stdlib</code>, a generated Composition will <strong>deploy</strong> but the framework-owned steps do nothing useful. This is acceptable as a debugging escape hatch.</p>
+</li>
+<li>
+<p><code>FuncRef.VersionConstraint</code> is parsed and carried on the bundle struct; propagation into the generated package manifests is handled by the stdlib pipeline (see ADR 0002). Package management of the referenced Function CR is out of scope for the converter and will be handled by a future package-install step.</p>
+</li>
+<li>
+<p><code>status.ready</code> is the only explicitly declared status field. Future composition functions that write other status fields (for example <code>status.host</code>, <code>status.endpoint</code>) must either rely on the open <code>x-kubernetes-preserve-unknown-fields</code> slot (sufficient for read-only display) or extend the converter to declare them.</p>
+</li>
+<li>
+<p>The XRD ships as Crossplane v2 (Namespaced, no Claim). Services that need the classic Claim/XR split are not supported by the converter and must hand-author the XRD; this is a deliberate scope cut.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © VSHN 2026 – All Rights Reserved. <a href="https://legal.docs.vshn.ch/legal/privacy_policy_en.html">Privacy Policy</a>, <a href="https://vshn.ch/en/imprint/">Imprint</a>, and <a href="https://vshn.ch/en/contact/">Contact</a>.</p>
+</footer>
+<script src="../../_/js/site-ea6a1a32.js"></script>
+<script async src="../../_/js/vendor/highlight-38cd52df.js"></script>
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+});
+</script>
+  </body>
+</html>

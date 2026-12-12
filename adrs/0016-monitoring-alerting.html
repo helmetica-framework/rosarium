@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns/website#">
+  <head itemscope itemtype="http://schema.org/WebSite">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>ADR0016 - Monitoring and Alerting :: Helmetica Docs</title>
+    <meta property="og:title" itemprop="name" content="ADR0016 - Monitoring and Alerting">
+    <meta name="twitter:title" content="ADR0016 - Monitoring and Alerting">
+    <link rel="canonical" href="https://docs.helmetica.io/adrs/0016-monitoring-alerting.html">
+    <meta property="og:url" content="https://docs.helmetica.io/adrs/0016-monitoring-alerting.html">
+    <link rel="prev" href="0015-logging.html">
+    <link rel="next" href="0017-nested-services.html">
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../_/css/site-db8bacea.css">
+    <link rel="stylesheet" href="../_/css/helmetica.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Helmetica Docs" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="vshn_ch">
+<meta property="og:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<link itemprop="image" href="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<meta name="twitter:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+    <meta property="og:locale" content="en_US" />
+    <script>var uiRootPath = '../_'</script>
+    <script>var searchPagePath = 'search.html'</script>
+<script async src="https://plausible.io/js/pa-NojN8JyYTClesza6B7wiE.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<link rel="apple-touch-icon" sizes="152x152" href="/_/img/favicon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/_/img/favicon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/_/img/favicon-180x180.png">
+
+<link rel="icon" type="image/png" href="/_/img/favicon-196x196.png" sizes="196x196">
+<link rel="icon" type="image/png" href="/_/img/favicon-192x192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/_/img/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/_/img/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/_/img/favicon-32x32.png" sizes="32x32">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <div class="vshn_logo"></div>
+        <a href="https://docs.helmetica.io">Helmetica Docs
+          </a>
+      </div>
+      <button class="navbar-search-toggle" aria-label="Toggle search" aria-expanded="false" data-target="topbar-search">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </button>
+      <button class="navbar-burger" aria-label="Toggle navigation menu" aria-expanded="false" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-search" class="navbar-search">
+      <div class="search-field">
+        <input id="search-input" class="search-input" type="search" placeholder="Search" aria-label="Search">
+        <button type="submit" class="search-button" aria-label="Search">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+  <a class="navbar-link" href="#">VSHN</a>
+  <div class="navbar-dropdown">
+    <a class="navbar-item" target="_blank" href="https://www.vshn.ch/">Main website</a>
+    <a class="navbar-item" target="_blank" href="https://handbook.vshn.ch/">Handbook</a>
+    <a class="navbar-item" target="_blank" href="https://kb.vshn.ch/">Knowledge Base</a>
+    <a class="navbar-item" target="_blank" href="https://products.vshn.ch/">Products</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appuio.cloud/">APPUiO Cloud Docs</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appcat.ch/">AppCat Docs</a>
+    <a class="navbar-item" target="_blank" href="https://syn.tools/">Project Syn</a>
+    <a class="navbar-item" target="_blank" href="https://k8up.io/">K8up</a>
+  </div>
+</div>
+      </div>
+    </div>
+  </nav>
+</header><div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Helmetica Framework</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../concepts.html">Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../architecture.html">Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guidelines.html">Guidelines</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../reagents.html">Reagent catalogue</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle section"></button>
+    <a class="nav-link" href="index.html">ADRs</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0005-package-format.html">ADR0005 - Service Package Format</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0006-change-tracking.html">ADR0006 - Change Tracking</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0007-helm-tooling.html">ADR0007 - Helm Tooling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0008-harness-depedencies.html">ADR0008 - Operator Harness / Dependencies Draft ADR</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0009-improve-wrapper-chart-ux.html">ADR0009 - Improve Wrapper Chart UX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0010-s3-bucket-provisioning.html">ADR0010 - S3 Bucket Provisioning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0011-crd-controller-architecture.html">ADR0011 - CRD Controller Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0012-testing.html">ADR0012 - Testing Concept</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0013-automatic-maintenance.html">ADR0013 - Automatic Service Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0014-billing-for-claims.html">ADR0014 - Billing for Claims</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0015-logging.html">ADR0015 - Logging</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="0016-monitoring-alerting.html">ADR0016 - Monitoring and Alerting</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0017-nested-services.html">ADR0017 - Nested Services</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0018-custom-health-checks.html">ADR0018 - Custom Health Checks</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Helmetica Framework</span>
+  </div>
+  <ul class="components">
+    <li class="component-group"><span class="group-title">Framework</span>
+      <ul class="group-components">
+        <li class="component is-current"><a class="title" href="../index.html">Helmetica Framework</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../reagents.html">Catalogue</a></li>
+        <li class="component"><a class="title" href="../reagent-mariadb/index.html">MariaDB</a></li>
+        <li class="component"><a class="title" href="../reagent-redis/index.html">Redis</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Building reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../azoth/index.html">Azoth</a></li>
+        <li class="component"><a class="title" href="../cupel/index.html">Cupel</a></li>
+        <li class="component"><a class="title" href="../ferment/index.html">Ferment</a></li>
+        <li class="component"><a class="title" href="../transmuter/index.html">Transmuter</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Operators</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../adept/index.html">Adept</a></li>
+        <li class="component"><a class="title" href="../aludel-cloudscale/index.html">Aludel cloudscale</a></li>
+        <li class="component"><a class="title" href="../ampulla/index.html">Ampulla</a></li>
+        <li class="component"><a class="title" href="../chrysopoeia/index.html">Chrysopoeia</a></li>
+        <li class="component"><a class="title" href="../custos/index.html">Custos</a></li>
+        <li class="component"><a class="title" href="../libra/index.html">Libra</a></li>
+        <li class="component"><a class="title" href="../sigillum/index.html">Sigillum</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Platform</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../alembic/index.html">Alembic</a></li>
+        <li class="component"><a class="title" href="../athanor/index.html">Athanor</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle" aria-label="Toggle sidebar"></button>
+  <a href="../index.html" class="home-link" aria-label="Home"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Helmetica Framework</a></li>
+    <li><a href="index.html">ADRs</a></li>
+    <li><a href="0016-monitoring-alerting.html">ADR0016 - Monitoring and Alerting</a></li>
+  </ul>
+</nav>
+  <div class="edit-this-page"><a href="https://github.com/helmetica-framework/rosarium/edit/main/docs/modules/ROOT/pages/adrs/0016-monitoring-alerting.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-pagefind-body>
+<h1 class="page" data-pagefind-meta="title">ADR0016 - Monitoring and Alerting</h1>
+<div id="preamble">
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch meta-info-table">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Author</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sebastian Widmer</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Owner</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Reviewers</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Created</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-09-10</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Updated</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Status</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="draft  status-macro">draft</span></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Tags</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">framework, framework-2-0, monitoring, alerting</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_problem_statement"><a class="anchor" href="#_problem_statement"></a>Problem Statement</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Even the most stable software can go wrong.
+The framework needs to provide a mechanism to monitor the state of the system and alert the service operator or the service user when something is wrong.</p>
+</div>
+<div class="paragraph">
+<p>We decided early in the development of the framework that we would like to use as many features of the upstream Helm charts as possible, and thus might want to re-use Prometheus rules and monitors where possible.</p>
+</div>
+<div class="paragraph">
+<p>Alerting is a more sensitive topic, and we want alerts to be as fine-tuneable as possible.
+There are two different audiences for alerts: the service operator and the service user.
+The service user might get alerts about required sizing changes, while the service operator might get alerts about the health of the system.</p>
+</div>
+<div class="paragraph">
+<p>Helmetica runs on Kubernetes, but the monitoring APIs are not standardized.
+The first two-point-five Platforms we support will be OpenShift, plus its TEMU variant OKE, and VSHN MAKO (based on Thalos).</p>
+</div>
+<div class="paragraph">
+<p>Monitoring can get quite resource intensive, and we&#8217;d like to know how much resources are used for Helmetica.
+We do not want to impact platform Prometheus instances.</p>
+</div>
+<div class="paragraph">
+<p>OpenShift comes with a built-in Prometheus and Alertmanager, and has multi-tenant alerting support through User Workload Monitoring (UWM).
+OKE sadly does not allow the use of UWM, an issue we had before on customer clusters.
+OpenShift has it&#8217;s own Prometheus Operator, which only watches official OpenShift namespaces.
+We need to bring our own Prometheus Operator to the cluster, and make sure the CRDs are compatible with the OpenShift Prometheus Operator.</p>
+</div>
+<div class="paragraph">
+<p>VSHN MAKO does not have a full multi-tenant Prometheus.
+MAKO has the Prometheus Operator installed and the MAKO team supports us adding additional Prometheus instances.</p>
+</div>
+<div class="paragraph">
+<p>Full Prometheus multi-tenancy support is rather complex and we won&#8217;t target that for the first release of the framework.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_high_level_goals"><a class="anchor" href="#_high_level_goals"></a>High level goals</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Support for metrics and alerting in the framework.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Implementation through Prometheus and Alertmanager for familiarity and re-use of existing Helm charts.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Support for OpenShift, OKE, and VSHN MAKO.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Standardized setup hiding most of the complexity of multiple platforms.</p>
+</li>
+<li>
+<p>Low overhead and ops load for the framework operator.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Separate alerting channels for service operator and service user.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Simple email alerting for service users, with the ability to configure the email address.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_non_goals"><a class="anchor" href="#_non_goals"></a>Non-goals</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Full multi-tenant Prometheus support for all platforms.</p>
+</li>
+<li>
+<p>Prometheus and Alertmanager UIs.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_proposals"><a class="anchor" href="#_proposals"></a>Proposals</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_proposal_1_write_our_own_prometheus_operator"><a class="anchor" href="#_proposal_1_write_our_own_prometheus_operator"></a>Proposal 1: Write our own Prometheus Operator</h3>
+<div class="paragraph">
+<p>Writing our own Prometheus Operator, or forking upstream Prometheus Operator is in my opinion the cleanest solution to be completely independent of the platform.
+It is a lot of work implementing and designing it.
+It adds a big maintenance burden, and removes familiarity and google-ability.</p>
+</div>
+<div class="paragraph">
+<p>The entry can be eased with good library Helm charts and might allow us further optimizations in the future.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_proposal_2_use_platform_specific_operator_prometheus_and_alertmanager_instances"><a class="anchor" href="#_proposal_2_use_platform_specific_operator_prometheus_and_alertmanager_instances"></a>Proposal 2: Use Platform specific operator, Prometheus and Alertmanager instances</h3>
+<div class="paragraph">
+<p>On OpenShift, we would use the built-in User Workload Monitoring (UWM) Prometheus and Alertmanager instances.
+On OKE, we would install our own Prometheus Operator, Prometheus and Alertmanager instances.
+On VSHN MAKO, we use the built-in Prometheus Operator, and install our own Prometheus and Alertmanager instances.</p>
+</div>
+<div class="paragraph">
+<p>We might add some glue operators to support both UWM and non-UWM Prometheus instances, but this adds complexity and maintenance burden.
+Framework operators would need a good understanding of the different Prometheus and Alertmanager instances, and how to configure them.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_proposal_3_use_upstream_prometheus_operator_and_bring_our_own_prometheus_and_alertmanager_instances"><a class="anchor" href="#_proposal_3_use_upstream_prometheus_operator_and_bring_our_own_prometheus_and_alertmanager_instances"></a>Proposal 3: Use upstream Prometheus Operator and bring our own Prometheus and Alertmanager instances</h3>
+<div class="paragraph">
+<p>The upstream Prometheus Operator is well built and can be set to only watch certain namespaces.
+On OpenShift, we would install our own Prometheus Operator, Prometheus and Alertmanager instances.
+Helmetica namespaces will be labeled (<code>openshift.io/user-monitoring=false</code>) to be ignored by the OpenShift Prometheus Operator, and the framework Prometheus Operator will watch only Helmetica namespaces.
+We handle OKE and OpenShift exactly the same way.</p>
+</div>
+<div class="paragraph">
+<p>The MAKO team is committed to let us use the built-in Prometheus Operator on MAKO, so we don&#8217;t need to install our own Prometheus Operator there.</p>
+</div>
+<div class="paragraph">
+<p>The Helmetica framework would bring Prometheus and Alertmanager CRs scoped to the Helmetica namespaces <code>chrysopoeia.io/instance: ""</code>.</p>
+</div>
+<div class="paragraph">
+<p>We should have all metrics the service maintainers expect available.
+There is some tradeoff between resource usage and the amount of metrics we expose.
+I&#8217;d propose to start with most metrics and drop the non-important ones once we have some real usage data from service maintainers.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_proposal_4_use_alternative_monitoring_and_alerting_solutions"><a class="anchor" href="#_proposal_4_use_alternative_monitoring_and_alerting_solutions"></a>Proposal 4: Use alternative monitoring and alerting solutions</h3>
+<div class="paragraph">
+<p>We could use alternative monitoring and alerting solutions, like Grafana Cloud, Datadog, or New Relic.
+This would be a big departure from the upstream Helm charts.
+We currently do not have any experience with any alternative Kubernetes native monitoring and alerting solutions, and would need to evaluate them first.</p>
+</div>
+<div class="paragraph">
+<p>VSHN already has quite some Prometheus experience and we would like to leverage that, instead of learning a new monitoring and alerting solution.</p>
+</div>
+<div class="sect3">
+<h4 id="_use_victoriametrics"><a class="anchor" href="#_use_victoriametrics"></a>Use VictoriaMetrics</h4>
+<div class="paragraph">
+<p>VictoriaMetrics is a Prometheus compatible monitoring solution, and it seems to be one of the more complete Prometheus replacements.
+It comes with its own operator, and VictoriaMetrics promises it can be used as a drop-in replacement for Prometheus.</p>
+</div>
+<div class="paragraph">
+<p>It supports Prometheus ServiceMonitors and PrometheusRules, so charts would work with it.</p>
+</div>
+<div class="paragraph">
+<p>While it might be easier to install to not step on the platform Prometheus toes, it would also add another Operator to our customers clusters, and we would need to evaluate if it is really a drop-in replacement for Prometheus.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_decision"><a class="anchor" href="#_decision"></a>Decision</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We will implement Proposal 3, and use the upstream Prometheus Operator to bring our own Prometheus and Alertmanager instances.</p>
+</div>
+<div class="sect2">
+<h3 id="_rationale"><a class="anchor" href="#_rationale"></a>Rationale</h3>
+<div class="paragraph">
+<p>Proposal 3 allows us to leverage the well-established upstream Prometheus Operator while still maintaining control over our Prometheus and Alertmanager instances.
+It is a good compromise between standardization, familiarity, and independence from the platform.</p>
+</div>
+<div class="paragraph">
+<p>Having our own Prometheus also allows for easier resource tracking of the framework.</p>
+</div>
+<div class="paragraph">
+<p>Installing the correct version of the Prometheus Operator on OpenShift is a somewhat tricky but OpenShift is starting to migrate to its own Prometheus CRDs and it will get easier in the future to bring the upstream Prometheus Operator to OpenShift.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_implementation_details"><a class="anchor" href="#_implementation_details"></a>Implementation Details</h3>
+<div class="sect3">
+<h4 id="_system_metrics"><a class="anchor" href="#_system_metrics"></a>System metrics</h4>
+<div class="paragraph">
+<p>Metrics from the system (kubelet, kube-state-metrics, node_exporter) will need to be ingested into the dedicated monitoring stack.</p>
+</div>
+<div class="paragraph">
+<p>The operator does this automatically for the kubelet at least.
+We&#8217;ll need to check if this is enough or if we need additional metrics.
+We might want to customize the ingestions and drop some metrics when we have some usage data from service maintainers.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_library_helm_charts"><a class="anchor" href="#_library_helm_charts"></a>Library Helm Charts</h4>
+<div class="paragraph">
+<p>We try to omit creating a specialized monitoring operator and will support all helpers through library Helm charts.</p>
+</div>
+<div class="paragraph">
+<p>The Helm chart should support a top-level <code>alerting</code> key in the values.yaml, which can be used to configure the Prometheus and Alertmanager instances.</p>
+</div>
+<div class="listingblock">
+<div class="title">values.yaml definition</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">'#alerting':
+  export: false
+alerting:
+  '#email':
+    export: true
+    description: |
+      The email address to send alerts to. If not set, no email alerts will be sent.
+  operator:
+    email: ops@vshn.net</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title"><code>HelmRelease</code> platform injected values</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: service
+  namespace: x-e540f0d4-namespace-service
+spec:
+  values: <i class="conum" data-value="1"></i><b>(1)</b>
+    alerting:
+      email: ops@customer.net
+  valuesFrom:
+  - name: kubernetes-information <i class="conum" data-value="2"></i><b>(2)</b>
+    targetPath: _helmetica_.kubernetes
+    # values: <i class="conum" data-value="3"></i><b>(3)</b>
+    #   distribution: openshift4
+    #   k8s_version: 1.36.2
+  - name: alerting-email
+    targetPath: _helmetica_.alertingEmailConfig
+    # values:
+    #   authPassword:
+    #     key: password
+    #     name: helx-vshn-shared-mailgun
+    #   authUsername: appcat@appuio.cloud
+    #   from: appcat@appuio.cloud
+    #   requireTLS: true
+    #   sendResolved: true
+    #   smarthost: smtp.eu.mailgun.org:465</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Values set by the service user.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Values injected by Helmetica.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>Example.
+Will most likely be injected with a secret reference.</td>
+</tr>
+</table>
+</div>
+<div class="listingblock">
+<div class="title"><code>AlertmanagerConfig</code> template in library chart (shortened)</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">{{ if .Values.alerting.email }}
+apiVersion: monitoring.coreos.com/v1beta1
+kind: AlertmanagerConfig
+metadata:
+  name: customer-email
+spec:
+  receivers:
+  - emailConfigs:
+    - {{ dict "to" .Values.alerting.email | merge .Values._helmetica_.alertingEmailConfig }}
+    name: customer-email
+{{ end }}</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="title">Generated manifest</div>
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: monitoring.coreos.com/v1beta1
+kind: AlertmanagerConfig
+metadata:
+  name: customer-email
+spec:
+  receivers:
+  - emailConfigs:
+    - authPassword:
+        key: password
+        name: helx-vshn-shared-mailgun
+      authUsername: appcat@appuio.cloud
+      from: appcat@appuio.cloud
+      requireTLS: true
+      sendResolved: true
+      smarthost: smtp.eu.mailgun.org:465
+      to: ops@customer.net
+    name: customer-email
+  route:
+    groupBy:
+    - alertname
+    groupInterval: 5m
+    groupWait: 10s
+    receiver: mailgun
+    repeatInterval: 1h</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The first version will support a helper to make it easy to send Alertmanager Email alerts.
+The emails will be sent from a shared VSHN Mailgun account, the required Mailgun keys will be injected into the Helm chart using additional platform values in the Flux HelmReleases.</p>
+</div>
+<div class="paragraph">
+<p>The Helm charts can also render its own Alertmanager receivers if more complex alerting is required.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_resources"><a class="anchor" href="#_resources"></a>Resources</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://prometheus-operator.dev">Prometheus Operator</a></p>
+</li>
+<li>
+<p><a href="https://docs.okd.io/4.22/support/troubleshooting/investigating-monitoring-issues.html#investigating-why-user-defined-metrics-are-unavailable_investigating-monitoring-issues"><code>openshift.io/user-monitoring=false</code></a></p>
+</li>
+<li>
+<p><a href="https://fluxcd.io/flux/components/helm/helmreleases/#values-references">FluxCD: Helm Releases / Values references</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<nav class="pagination" data-pagefind-ignore>
+  <span class="prev"><a href="0015-logging.html">ADR0015 - Logging</a></span>
+  <span class="next"><a href="0017-nested-services.html">ADR0017 - Nested Services</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © VSHN 2026 – All Rights Reserved. <a href="https://legal.docs.vshn.ch/legal/privacy_policy_en.html">Privacy Policy</a>, <a href="https://vshn.ch/en/imprint/">Imprint</a>, and <a href="https://vshn.ch/en/contact/">Contact</a>.</p>
+</footer>
+<script src="../_/js/site-ea6a1a32.js"></script>
+<script async src="../_/js/vendor/highlight-38cd52df.js"></script>
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+});
+</script>
+  </body>
+</html>

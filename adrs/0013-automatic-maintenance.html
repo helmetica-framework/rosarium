@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns/website#">
+  <head itemscope itemtype="http://schema.org/WebSite">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>ADR0013 - Automatic Service Maintenance :: Helmetica Docs</title>
+    <meta property="og:title" itemprop="name" content="ADR0013 - Automatic Service Maintenance">
+    <meta name="twitter:title" content="ADR0013 - Automatic Service Maintenance">
+    <link rel="canonical" href="https://docs.helmetica.io/adrs/0013-automatic-maintenance.html">
+    <meta property="og:url" content="https://docs.helmetica.io/adrs/0013-automatic-maintenance.html">
+    <link rel="prev" href="0012-testing.html">
+    <link rel="next" href="0014-billing-for-claims.html">
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../_/css/site-db8bacea.css">
+    <link rel="stylesheet" href="../_/css/helmetica.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Helmetica Docs" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="vshn_ch">
+<meta property="og:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<link itemprop="image" href="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<meta name="twitter:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+    <meta property="og:locale" content="en_US" />
+    <script>var uiRootPath = '../_'</script>
+    <script>var searchPagePath = 'search.html'</script>
+<script async src="https://plausible.io/js/pa-NojN8JyYTClesza6B7wiE.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<link rel="apple-touch-icon" sizes="152x152" href="/_/img/favicon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/_/img/favicon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/_/img/favicon-180x180.png">
+
+<link rel="icon" type="image/png" href="/_/img/favicon-196x196.png" sizes="196x196">
+<link rel="icon" type="image/png" href="/_/img/favicon-192x192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/_/img/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/_/img/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/_/img/favicon-32x32.png" sizes="32x32">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <div class="vshn_logo"></div>
+        <a href="https://docs.helmetica.io">Helmetica Docs
+          </a>
+      </div>
+      <button class="navbar-search-toggle" aria-label="Toggle search" aria-expanded="false" data-target="topbar-search">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </button>
+      <button class="navbar-burger" aria-label="Toggle navigation menu" aria-expanded="false" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-search" class="navbar-search">
+      <div class="search-field">
+        <input id="search-input" class="search-input" type="search" placeholder="Search" aria-label="Search">
+        <button type="submit" class="search-button" aria-label="Search">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+  <a class="navbar-link" href="#">VSHN</a>
+  <div class="navbar-dropdown">
+    <a class="navbar-item" target="_blank" href="https://www.vshn.ch/">Main website</a>
+    <a class="navbar-item" target="_blank" href="https://handbook.vshn.ch/">Handbook</a>
+    <a class="navbar-item" target="_blank" href="https://kb.vshn.ch/">Knowledge Base</a>
+    <a class="navbar-item" target="_blank" href="https://products.vshn.ch/">Products</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appuio.cloud/">APPUiO Cloud Docs</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appcat.ch/">AppCat Docs</a>
+    <a class="navbar-item" target="_blank" href="https://syn.tools/">Project Syn</a>
+    <a class="navbar-item" target="_blank" href="https://k8up.io/">K8up</a>
+  </div>
+</div>
+      </div>
+    </div>
+  </nav>
+</header><div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Helmetica Framework</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../concepts.html">Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../architecture.html">Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guidelines.html">Guidelines</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../reagents.html">Reagent catalogue</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle section"></button>
+    <a class="nav-link" href="index.html">ADRs</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0005-package-format.html">ADR0005 - Service Package Format</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0006-change-tracking.html">ADR0006 - Change Tracking</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0007-helm-tooling.html">ADR0007 - Helm Tooling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0008-harness-depedencies.html">ADR0008 - Operator Harness / Dependencies Draft ADR</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0009-improve-wrapper-chart-ux.html">ADR0009 - Improve Wrapper Chart UX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0010-s3-bucket-provisioning.html">ADR0010 - S3 Bucket Provisioning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0011-crd-controller-architecture.html">ADR0011 - CRD Controller Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0012-testing.html">ADR0012 - Testing Concept</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="0013-automatic-maintenance.html">ADR0013 - Automatic Service Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0014-billing-for-claims.html">ADR0014 - Billing for Claims</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0015-logging.html">ADR0015 - Logging</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0016-monitoring-alerting.html">ADR0016 - Monitoring and Alerting</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0017-nested-services.html">ADR0017 - Nested Services</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0018-custom-health-checks.html">ADR0018 - Custom Health Checks</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Helmetica Framework</span>
+  </div>
+  <ul class="components">
+    <li class="component-group"><span class="group-title">Framework</span>
+      <ul class="group-components">
+        <li class="component is-current"><a class="title" href="../index.html">Helmetica Framework</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../reagents.html">Catalogue</a></li>
+        <li class="component"><a class="title" href="../reagent-mariadb/index.html">MariaDB</a></li>
+        <li class="component"><a class="title" href="../reagent-redis/index.html">Redis</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Building reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../azoth/index.html">Azoth</a></li>
+        <li class="component"><a class="title" href="../cupel/index.html">Cupel</a></li>
+        <li class="component"><a class="title" href="../ferment/index.html">Ferment</a></li>
+        <li class="component"><a class="title" href="../transmuter/index.html">Transmuter</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Operators</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../adept/index.html">Adept</a></li>
+        <li class="component"><a class="title" href="../aludel-cloudscale/index.html">Aludel cloudscale</a></li>
+        <li class="component"><a class="title" href="../ampulla/index.html">Ampulla</a></li>
+        <li class="component"><a class="title" href="../chrysopoeia/index.html">Chrysopoeia</a></li>
+        <li class="component"><a class="title" href="../custos/index.html">Custos</a></li>
+        <li class="component"><a class="title" href="../libra/index.html">Libra</a></li>
+        <li class="component"><a class="title" href="../sigillum/index.html">Sigillum</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Platform</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../alembic/index.html">Alembic</a></li>
+        <li class="component"><a class="title" href="../athanor/index.html">Athanor</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle" aria-label="Toggle sidebar"></button>
+  <a href="../index.html" class="home-link" aria-label="Home"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Helmetica Framework</a></li>
+    <li><a href="index.html">ADRs</a></li>
+    <li><a href="0013-automatic-maintenance.html">ADR0013 - Automatic Service Maintenance</a></li>
+  </ul>
+</nav>
+  <div class="edit-this-page"><a href="https://github.com/helmetica-framework/rosarium/edit/main/docs/modules/ROOT/pages/adrs/0013-automatic-maintenance.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-pagefind-body>
+<h1 class="page" data-pagefind-meta="title">ADR0013 - Automatic Service Maintenance</h1>
+<div id="preamble">
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch meta-info-table">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Author</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simon Beck</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Owner</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Reviewers</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Created</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-09-02</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Updated</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Status</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="draft  status-macro">draft</span></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Tags</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">framework, framework-2-0, maintenance, upgrades, rituals, adept</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_problem_statement"><a class="anchor" href="#_problem_statement"></a>Problem Statement</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The framework provisions a service instance and then never touches it again.</p>
+</div>
+<div class="paragraph">
+<p>Two things go stale from that moment on.
+The service&#8217;s own housekeeping never runs, so nothing vacuums the database, prunes the caches or rotates whatever the service wants rotated.
+And the chart version never moves, because <code>spec.version</code> is defaulted once when the claim is created and is then frozen forever.
+An instance created in March is still running March&#8217;s version, and its security patches, in September.</p>
+</div>
+<div class="paragraph">
+<p>A service maintainer has nowhere to say "these commands need to run on my service every week".
+A service user has no way to say "keep me patched".
+And a service operator has no way to say "yes, but not during business hours".</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_high_level_goals"><a class="anchor" href="#_high_level_goals"></a>High level goals</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The framework provides the mechanism, the service maintainer provides the content</p>
+<div class="ulist">
+<ul>
+<li>
+<p>We do not write anyone&#8217;s maintenance commands for them</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>An instance stays current on minor and patch versions without anyone editing a claim</p>
+</li>
+<li>
+<p>Major upgrades are never automatic</p>
+</li>
+<li>
+<p>Pinning is achieved by manually setting a version, and pinning does not silently switch off everything else</p>
+</li>
+<li>
+<p>When maintenance happens is a service operator decision, the user may get one or many pre-defined windows</p>
+</li>
+<li>
+<p>No new controller and no new dependency</p>
+</li>
+<li>
+<p>The whole state is readable with <code>kubectl</code></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_proposals"><a class="anchor" href="#_proposals"></a>Proposals</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_who_owns_maintenance"><a class="anchor" href="#_who_owns_maintenance"></a>Who owns maintenance</h3>
+<div class="paragraph">
+<p>Maintenance could get a controller of its own, in the way custos owns credentials and ampulla owns backups.
+It could also be split, with adept growing recurring rituals and chrysopoeia growing window-gated updates.</p>
+</div>
+<div class="paragraph">
+<p>We give it to adept.
+Adept already handles operations: a <code>Definition</code> is a job template, an <code>Action</code> is one run of it, and it already builds Jobs in the instance namespace under the right ServiceAccount.
+Maintenance is that same idea with a schedule, not a new idea.
+Splitting it across two controllers was the worst of the options, because nothing would own the ordering between the two halves and the windows would have to live in one of them arbitrarily.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_when_maintenance_runs"><a class="anchor" href="#_when_maintenance_runs"></a>When maintenance runs</h3>
+<div class="paragraph">
+<p>AppCat lets each instance name its own day and time.
+That is the most flexible option and the one our users already know, but it means every instance can pick an hour nobody is awake for, and the platform can never batch, stagger or staff anything.
+The opposite extreme, a single cluster-wide window, takes the choice away entirely.</p>
+</div>
+<div class="paragraph">
+<p>We put a catalog in between.
+The service operator defines a small number of named windows as cluster-scoped objects, and a claim picks one by name.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: rituals.helmetica.io/v1
+kind: MaintenanceWindow
+metadata:
+  name: sunday-night
+spec:
+  daysOfWeek: [sunday, monday, tuesday, wednesday, thursday]
+  time: "22:00"
+  duration: 6h
+  timeZone: Europe/Zurich
+  suspend: false</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>kubectl get maintenancewindows</code> lists all available windows.
+Instances sharing a window are spread across it by an offset derived from the instance itself, the same trick ferment already uses to stop every backup in the cluster starting in the same minute.</p>
+</div>
+<div class="paragraph">
+<p>The window is expressed as days, a time and a duration rather than as a raw cron expression.
+It is the vocabulary users already have from AppCat, and it is the only form the framework can reliably shift an instance&#8217;s offset within.</p>
+</div>
+<div class="paragraph">
+<p>An instance that names no window falls into a default one, the way an ampulla <code>BackupPolicy</code> falls back to the operator&#8217;s default bucket classes.
+Maintenance being on unless you opt out is the right default for a framework whose job includes shipping security patches.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_how_a_maintenance_run_is_triggered"><a class="anchor" href="#_how_a_maintenance_run_is_triggered"></a>How a maintenance run is triggered</h3>
+<div class="paragraph">
+<p>Kubernetes CronJobs.
+The alternative we considered was a scheduler inside adept, keeping the next run time in an object&#8217;s status and requeueing until it came due.
+But we would have to rebuild a large chunk of Kubernetes' cronjob logic.</p>
+</div>
+<div class="paragraph">
+<p>The CronJob is directly derived from the <code>Definition&#8217;s `JobTemplateSpec</code>.
+So the CronJob will directly run the logic defined.</p>
+</div>
+<div class="paragraph">
+<p>Alternatively, the CronJob simply creates an <code>Action</code> CR and lets adept handle the rest.
+But the overhead to spawn a job, to create a CR which spawns another job, is too high.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_integration_into_an_instance"><a class="anchor" href="#_integration_into_an_instance"></a>Integration into an instance</h3>
+<div class="paragraph">
+<p>The per-instance contract is a small object the reagent chart renders into the instance namespace, exactly the way ferment already renders a <code>BackupPolicy</code>, an <code>Arcanum</code> and a <code>Seal</code>.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: rituals.helmetica.io/v1
+kind: Maintenance
+metadata:
+  name: maintenance
+spec:
+  window: sunday-night   # empty takes the operator's default
+  ritual: maintenance    # which Definition to run</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>An empty spec is a complete schedule that takes the operator&#8217;s defaults, in the same spirit as ampulla&#8217;s policy.
+Going through the chart leaves the Service Maintainer with the most flexibility.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_an_update_actually_is"><a class="anchor" href="#_what_an_update_actually_is"></a>What an update actually is</h3>
+<div class="paragraph">
+<p>There are two different things people mean by "update the service", and each one is handled the same way.</p>
+</div>
+<div class="paragraph">
+<p>The first is the reagent chart version.
+Chrysopoeia already discovers the available versions, and the generated API group is scoped to a single major, so the versions on offer are minor and patch.
+Major version upgrades are out of scope and should always be manual actions.</p>
+</div>
+<div class="paragraph">
+<p><code>spec.version</code> controls the chart updates.
+Left empty it means "managed, keep me current"; set to a value it means "this exact version and nothing else".
+Stopping chart updates therefore means naming a version, and the claim&#8217;s status already reports which one is running.
+A pinned instance still runs its ritual, because switching off updates should not switch off housekeeping.</p>
+</div>
+<div class="paragraph">
+<p>The second is the service&#8217;s own version inside the instance.
+This is individual for every service, and only the maintainer knows what moving it involves.
+As such it has to be handled in the reagent chart.
+Best practice: the service maintainer defines a map of major versions as keys and exact image versions as value.
+Image version will then be bumped by the service maintainer, with the help of renovate and put into new reagent revisions.</p>
+</div>
+<div class="paragraph">
+<p>The framework still owns the switch.
+A user should not have to learn a different way to freeze every service they run.
+Ferment ships a <code>maintenance</code> block in its values, so the same field sits at the same path on every reagent&#8217;s claim:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">maintenance:
+  window: ""        # empty takes the operator's default
+  suspend: false    # no maintenance at all</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_order_of_the_two_halves"><a class="anchor" href="#_the_order_of_the_two_halves"></a>The order of the two halves</h3>
+<div class="paragraph">
+<p>We don&#8217;t specify when the ritual runs, it will be an implementation detail.
+The only thing guaranteed is that the ritual is not run during the helm upgrade.</p>
+</div>
+<div class="paragraph">
+<p>There is no framework-level retry.
+The Job&#8217;s own <code>backoffLimit</code> lives in the maintainer&#8217;s <code>Definition</code>, which is where the knowledge about whether the operation is safe to repeat actually is.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_helm_hooks_and_rituals"><a class="anchor" href="#_helm_hooks_and_rituals"></a>Helm hooks and rituals</h3>
+<div class="paragraph">
+<p>At a first glance they both do the same thing.
+One big difference: the ritual will run every maintenance window, even if the version is pinned.
+Its job is primarily doing housekeeping, like <code>vacuum</code> a database.</p>
+</div>
+<div class="paragraph">
+<p>Any auxiliary jobs that should run during a helm upgrade should be handled via helm hooks.
+This is an established mechanism and a familiar concept for everyone who uses helm.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_where_the_version_intent_is_written"><a class="anchor" href="#_where_the_version_intent_is_written"></a>Where the version intent is written</h3>
+<div class="paragraph">
+<p>Something has to record "this instance may move to the newer version now".</p>
+</div>
+<div class="paragraph">
+<p>Writing it into the claim&#8217;s <code>spec.version</code> is the obvious move and the wrong one.
+Claims are usually managed by the customer&#8217;s GitOps, so the framework and Argo would both be owners of the same field, and adept would need write access to every claim in the cluster to do it.</p>
+</div>
+<div class="paragraph">
+<p>We write it into <code>status.version</code> instead.
+The resolution logic is simple.
+If there&#8217;s a value in <code>spec.version</code>, it takes precedence, otherwise <code>status.version</code> is written to the revision.
+If both are not set, the <code>status.version</code> is updated with the latest available.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_decision"><a class="anchor" href="#_decision"></a>Decision</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Adept gains a cluster-scoped <code>MaintenanceWindow</code> that a service operator defines, and a <code>MaintenanceDefinition</code> that the reagent chart renders next to each instance.
+Adept turns the pair into a Kubernetes CronJob that runs the maintainer&#8217;s own ritual at a spread-out minute inside the chosen window.</p>
+</div>
+<div class="paragraph">
+<p>When a run succeeds, adept writes the newest available version into the claim&#8217;s <code>status.version</code>.
+Chrysopoeia picks that up through machinery it already has, and the existing approval and release path does the rest.
+It will write the concrete value into the instance revision, even if the claim has no value set.
+This ensures that each revision is completely self contained.
+An empty <code>spec.version</code> means the instance is managed; a set one means it is pinned.</p>
+</div>
+<div class="paragraph">
+<p>The framework therefore supplies a schedule, a trigger and a version bump.
+What maintenance actually does to a service stays entirely with the service maintainer.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_consequences"><a class="anchor" href="#_consequences"></a>Consequences</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Adept is no longer only an on-demand executor.
+Its scope grows to include a clock and a reach into chrysopoeia&#8217;s territory, and its documented boundary has to be rewritten.</p>
+</div>
+<div class="paragraph">
+<p>Chrysopoeia has to stop defaulting <code>spec.version</code>, publish the newest available version on the claim&#8217;s status, and treat a managed version as sticky, so that a user editing their own values never drags a pending version bump along with it.</p>
+</div>
+<div class="paragraph">
+<p>Ferment gains a <code>maintenance</code> block in its values next to <code>backup</code>, and finally has to choose a real default image for the ritual scaffolds it ships, which today are placeholders.
+A service with nothing to do at maintenance time is then simply one that never replaced the default no-op ritual, which keeps a single code path rather than a second, CronJob-less one.</p>
+</div>
+<div class="paragraph">
+<p>Adept gains permission to patch claim status.</p>
+</div>
+<div class="paragraph">
+<p>Instances that were claimed before this exists carry an explicitly set <code>spec.version</code> and will therefore read as pinned.</p>
+</div>
+</div>
+</div>
+<nav class="pagination" data-pagefind-ignore>
+  <span class="prev"><a href="0012-testing.html">ADR0012 - Testing Concept</a></span>
+  <span class="next"><a href="0014-billing-for-claims.html">ADR0014 - Billing for Claims</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © VSHN 2026 – All Rights Reserved. <a href="https://legal.docs.vshn.ch/legal/privacy_policy_en.html">Privacy Policy</a>, <a href="https://vshn.ch/en/imprint/">Imprint</a>, and <a href="https://vshn.ch/en/contact/">Contact</a>.</p>
+</footer>
+<script src="../_/js/site-ea6a1a32.js"></script>
+<script async src="../_/js/vendor/highlight-38cd52df.js"></script>
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+});
+</script>
+  </body>
+</html>

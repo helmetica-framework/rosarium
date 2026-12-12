@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns/website#">
+  <head itemscope itemtype="http://schema.org/WebSite">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>ADR 0004 - Slapper Helm Renderer for the Provisioning Step :: Helmetica Docs</title>
+    <meta property="og:title" itemprop="name" content="ADR 0004 - Slapper Helm Renderer for the Provisioning Step">
+    <meta name="twitter:title" content="ADR 0004 - Slapper Helm Renderer for the Provisioning Step">
+    <link rel="canonical" href="https://docs.helmetica.io/adrs/archive/0004-helm-renderer.html">
+    <meta property="og:url" content="https://docs.helmetica.io/adrs/archive/0004-helm-renderer.html">
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../../_/css/site-db8bacea.css">
+    <link rel="stylesheet" href="../../_/css/helmetica.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Helmetica Docs" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="vshn_ch">
+<meta property="og:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<link itemprop="image" href="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<meta name="twitter:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+    <meta property="og:locale" content="en_US" />
+    <script>var uiRootPath = '../../_'</script>
+    <script>var searchPagePath = 'search.html'</script>
+<script async src="https://plausible.io/js/pa-NojN8JyYTClesza6B7wiE.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<link rel="apple-touch-icon" sizes="152x152" href="/_/img/favicon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/_/img/favicon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/_/img/favicon-180x180.png">
+
+<link rel="icon" type="image/png" href="/_/img/favicon-196x196.png" sizes="196x196">
+<link rel="icon" type="image/png" href="/_/img/favicon-192x192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/_/img/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/_/img/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/_/img/favicon-32x32.png" sizes="32x32">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <div class="vshn_logo"></div>
+        <a href="https://docs.helmetica.io">Helmetica Docs
+          </a>
+      </div>
+      <button class="navbar-search-toggle" aria-label="Toggle search" aria-expanded="false" data-target="topbar-search">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </button>
+      <button class="navbar-burger" aria-label="Toggle navigation menu" aria-expanded="false" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-search" class="navbar-search">
+      <div class="search-field">
+        <input id="search-input" class="search-input" type="search" placeholder="Search" aria-label="Search">
+        <button type="submit" class="search-button" aria-label="Search">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+  <a class="navbar-link" href="#">VSHN</a>
+  <div class="navbar-dropdown">
+    <a class="navbar-item" target="_blank" href="https://www.vshn.ch/">Main website</a>
+    <a class="navbar-item" target="_blank" href="https://handbook.vshn.ch/">Handbook</a>
+    <a class="navbar-item" target="_blank" href="https://kb.vshn.ch/">Knowledge Base</a>
+    <a class="navbar-item" target="_blank" href="https://products.vshn.ch/">Products</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appuio.cloud/">APPUiO Cloud Docs</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appcat.ch/">AppCat Docs</a>
+    <a class="navbar-item" target="_blank" href="https://syn.tools/">Project Syn</a>
+    <a class="navbar-item" target="_blank" href="https://k8up.io/">K8up</a>
+  </div>
+</div>
+      </div>
+    </div>
+  </nav>
+</header><div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../../index.html">Helmetica Framework</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../concepts.html">Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../architecture.html">Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../guidelines.html">Guidelines</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../reagents.html">Reagent catalogue</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle section"></button>
+    <a class="nav-link" href="../index.html">ADRs</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0005-package-format.html">ADR0005 - Service Package Format</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0006-change-tracking.html">ADR0006 - Change Tracking</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0007-helm-tooling.html">ADR0007 - Helm Tooling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0008-harness-depedencies.html">ADR0008 - Operator Harness / Dependencies Draft ADR</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0009-improve-wrapper-chart-ux.html">ADR0009 - Improve Wrapper Chart UX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0010-s3-bucket-provisioning.html">ADR0010 - S3 Bucket Provisioning</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0011-crd-controller-architecture.html">ADR0011 - CRD Controller Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0012-testing.html">ADR0012 - Testing Concept</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0013-automatic-maintenance.html">ADR0013 - Automatic Service Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0014-billing-for-claims.html">ADR0014 - Billing for Claims</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0015-logging.html">ADR0015 - Logging</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0016-monitoring-alerting.html">ADR0016 - Monitoring and Alerting</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0017-nested-services.html">ADR0017 - Nested Services</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../0018-custom-health-checks.html">ADR0018 - Custom Health Checks</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Helmetica Framework</span>
+  </div>
+  <ul class="components">
+    <li class="component-group"><span class="group-title">Framework</span>
+      <ul class="group-components">
+        <li class="component is-current"><a class="title" href="../../index.html">Helmetica Framework</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../reagents.html">Catalogue</a></li>
+        <li class="component"><a class="title" href="../../reagent-mariadb/index.html">MariaDB</a></li>
+        <li class="component"><a class="title" href="../../reagent-redis/index.html">Redis</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Building reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../azoth/index.html">Azoth</a></li>
+        <li class="component"><a class="title" href="../../cupel/index.html">Cupel</a></li>
+        <li class="component"><a class="title" href="../../ferment/index.html">Ferment</a></li>
+        <li class="component"><a class="title" href="../../transmuter/index.html">Transmuter</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Operators</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../adept/index.html">Adept</a></li>
+        <li class="component"><a class="title" href="../../aludel-cloudscale/index.html">Aludel cloudscale</a></li>
+        <li class="component"><a class="title" href="../../ampulla/index.html">Ampulla</a></li>
+        <li class="component"><a class="title" href="../../chrysopoeia/index.html">Chrysopoeia</a></li>
+        <li class="component"><a class="title" href="../../custos/index.html">Custos</a></li>
+        <li class="component"><a class="title" href="../../libra/index.html">Libra</a></li>
+        <li class="component"><a class="title" href="../../sigillum/index.html">Sigillum</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Platform</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../../alembic/index.html">Alembic</a></li>
+        <li class="component"><a class="title" href="../../athanor/index.html">Athanor</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle" aria-label="Toggle sidebar"></button>
+  <a href="../../index.html" class="home-link" aria-label="Home"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../index.html">Helmetica Framework</a></li>
+    <li><a href="0004-helm-renderer.html">ADR 0004 - Slapper Helm Renderer for the Provisioning Step</a></li>
+  </ul>
+</nav>
+  <div class="edit-this-page"><a href="https://github.com/helmetica-framework/rosarium/edit/main/docs/modules/ROOT/pages/adrs/archive/0004-helm-renderer.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-pagefind-body>
+<h1 class="page" data-pagefind-meta="title">ADR 0004 - Slapper Helm Renderer for the Provisioning Step</h1>
+<div id="preamble">
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch meta-info-table">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Author</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Simon Beck</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Owner</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Reviewers</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Created</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-06-22</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Updated</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-06-22</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Status</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="draft  status-macro">draft</span></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Tags</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">framework, framework-2-0, helm, renderer, crossplane</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_summary"><a class="anchor" href="#_summary"></a>Summary</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Add a <code>renderer</code> stanza to the <code>ServiceBundle</code> that tells <code>slap</code> how the provisioning step should materialise the workload. The first supported renderer is <code>helm</code>: it carries a chart reference, default values, and a mapping from claim fields onto chart values. At convert time, slapper feeds that data into a stdlib-shipped template and emits the resulting Crossplane composition step.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_context"><a class="anchor" href="#_context"></a>Context</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="0001-api-converter.html" class="xref page">ADR 0001</a> introduced the converter, <a href="0003-stdlib-loader.html" class="xref page">ADR 0003</a> introduced the stdlib that owns the per-step function inputs. Until now, the provisioning step received a fixed function input from the stdlib with no service-specific data threaded through it. That works for the dummy placeholder but does not produce a real, installable composition: the maintainer needs to say <em>what</em> to deploy.</p>
+</div>
+<div class="paragraph">
+<p>Two questions had to be answered:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Where does the workload definition live? In the bundle (so maintainers can change it without a stdlib release), or in the stdlib (so it is reusable across services)?</p>
+</li>
+<li>
+<p>How does maintainer data get injected into a stdlib-owned function input without resorting to string templating, which would collide with KCL, Helm, CEL and Go-template syntax already present in those inputs?</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The decision below splits responsibility: the bundle owns the workload data, the stdlib owns the surrounding function input, and a small structural placeholder mechanism connects the two.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_decision"><a class="anchor" href="#_decision"></a>Decision</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_a_renderer_stanza_is_mandatory_on_every_bundle"><a class="anchor" href="#_a_renderer_stanza_is_mandatory_on_every_bundle"></a>A <code>renderer</code> stanza is mandatory on every bundle</h3>
+<div class="paragraph">
+<p><code>ServiceBundle.Renderer</code> is required. For v1 only <code>type: helm</code> is implemented; <code>plain_manifests</code> is reserved as a future type. The helm variant requires <code>repository</code>, <code>chart</code> and <code>version</code>, plus optional default <code>values</code> and a <code>valueMapping</code> list. The pipeline must also contain exactly one <code>provisioning</code> step. Both checks run before any artifact is built, so a misconfigured bundle fails fast with a clear error rather than producing a half-rendered composition.</p>
+</div>
+<div class="paragraph">
+<p>Rationale: making <code>renderer</code> mandatory keeps the bundle self-describing. Discovering the renderer type at convert time means the stdlib can ship one template per renderer type instead of trying to be renderer-agnostic.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_stdlib_ships_one_template_per_renderer_type"><a class="anchor" href="#_the_stdlib_ships_one_template_per_renderer_type"></a>The stdlib ships one template per renderer type</h3>
+<div class="paragraph">
+<p><code>StepEntry</code> gains an <code>inputTemplates</code> map keyed by renderer type. The provisioning entry must use <code>inputTemplates</code> (not <code>inputFile</code>); every other step continues to use <code>inputFile</code>. The converter picks <code>inputTemplates[bundle.renderer.type]</code> and errors out if the stdlib does not ship a template for the requested type.</p>
+</div>
+<div class="paragraph">
+<p>This keeps the stdlib in charge of the function-input shape (it knows which function consumes it and how) while letting the bundle pick which shape applies.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_substitution_is_structural_not_textual"><a class="anchor" href="#_substitution_is_structural_not_textual"></a>Substitution is structural, not textual</h3>
+<div class="paragraph">
+<p>To inject maintainer data into the function input we introduce a structural placeholder: a single-key YAML map of the form <code>{$slapperRef: &lt;path&gt;}</code>. A small resolver walks the parsed YAML tree and replaces any node matching that shape with the value at <code>&lt;path&gt;</code>. The resolver does not recurse into resolved values, so a placeholder that resolves to a string containing <code>{$slapperRef: &#8230;&#8203;}</code>-looking text is left alone.</p>
+</div>
+<div class="paragraph">
+<p>Why structural rather than textual: function inputs frequently contain <code>{{ &#8230;&#8203; }}</code> (Helm, Go template), <code>${&#8230;&#8203;}</code> (KCL string interpolation), and CEL. Adding another textual templating layer on top would force authors to manage escapes across overlapping syntaxes. A single-key map is unambiguous: it is either present and gets replaced, or it isn&#8217;t.</p>
+</div>
+<div class="paragraph">
+<p>Paths use dotted segments. The first segment selects a registered <em>root</em> (currently only <code>renderer</code>); the rest is interpreted by that root. Unknown roots and missing required fields are hard errors; missing optional fields return an empty value of the appropriate kind.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_helm_root_exposes_literal_and_kcl_quoted_views"><a class="anchor" href="#_the_helm_root_exposes_literal_and_kcl_quoted_views"></a>The helm root exposes literal and KCL-quoted views</h3>
+<div class="paragraph">
+<p>The helm root publishes the bundle&#8217;s renderer fields under stable paths (for example <code>renderer.spec.repository</code>, <code>renderer.spec.chart</code>, <code>renderer.spec.version</code>, <code>renderer.spec.values</code>). Alongside each scalar field, a sibling <code>.kcl</code> view returns the same value already formatted as a KCL literal. A computed <code>renderer.values.kcl</code> view returns the merged <code>values</code> tree (see below) as a KCL expression.</p>
+</div>
+<div class="paragraph">
+<p>The two flavours exist because placeholders land in different syntactic positions inside the function input. A placeholder that sits at a YAML position only needs the raw value; one that sits inside a KCL source string needs the value quoted and escaped the way KCL expects. Asking the template author to wrap values in the right syntax themselves would push the escaping problem back into the textual-templating space we deliberately avoided.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_valuemapping_connects_claim_fields_to_chart_values"><a class="anchor" href="#_valuemapping_connects_claim_fields_to_chart_values"></a><code>valueMapping</code> connects claim fields to chart values</h3>
+<div class="paragraph">
+<p><code>valueMapping</code> is a list of <code>{claimPath, target}</code> pairs. <code>claimPath</code> is a leading-dot dotted path into the claim (for example <code>.spec.parameters.size.replicas</code>); <code>target</code> is a dotted path into the helm values tree. The merger deep-clones <code>values</code>, then for each mapping writes a marker into the values tree at <code>target</code> recording that the field is not a literal but a KCL expression referring to the observed XR field. The merged tree is then emitted as KCL by the <code>pkg/converter/kcl</code> emitter and exposed as <code>renderer.values.kcl</code>.</p>
+</div>
+<div class="paragraph">
+<p>Rationale: maintainers think in terms of "this claim field drives this chart value", not in terms of KCL expressions. The merger lets them express that intent declaratively. Producing the result as KCL (rather than as a JSON patch or a CEL expression) matches the function the stdlib runs at composition time.</p>
+</div>
+<div class="paragraph">
+<p>A <code>valueMapping[].target</code> may include or omit a leading dot; both are accepted. <code>claimPath</code> must start with a dot, this is the syntactic cue that it refers to the claim/XR tree and removes ambiguity with chart-value paths.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_architecture"><a class="anchor" href="#_architecture"></a>Architecture</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-none hljs">pkg/converter/
+├── template/         placeholder resolver (generic, no helm/KCL knowledge)
+├── kcl/              KCL literal emitter (generic, no bundle knowledge)
+├── renderer/helm/    helm root + values merger
+├── stdlib/           picks template by renderer type, runs resolver
+└── converter.go      bundle-level validation, wires renderer into stdlib</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The boundaries matter: <code>template</code> and <code>kcl</code> are reusable for future renderer types, and <code>renderer/helm</code> is the only package that knows the bundle&#8217;s helm shape.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_no_stdlib_keeps_the_dummy_renderer"><a class="anchor" href="#_no_stdlib_keeps_the_dummy_renderer"></a><code>--no-stdlib</code> keeps the dummy renderer</h3>
+<div class="paragraph">
+<p><code>--no-stdlib</code> remains a debug-only escape hatch (per <a href="0003-stdlib-loader.html" class="xref page">ADR 0003</a>). The in-tree dummy provisioning renderer continues to ignore the <code>renderer</code> stanza. When a bundle has a <code>renderer</code> set and <code>--no-stdlib</code> is passed, the converter logs a warning so the maintainer notices that their renderer config is being skipped.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_working_example"><a class="anchor" href="#_working_example"></a>Working example</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Bundle excerpt:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">renderer:
+  type: helm
+  repository: https://charts.cnpg.io/
+  chart: cluster
+  version: 0.4.0
+  values:
+    fullnameOverride: pg
+    cluster:
+      instances: 1
+      storage:
+        size: 1Gi
+  valueMapping:
+    - claimPath: .spec.parameters.size.replicas
+      target: cluster.instances
+    - claimPath: .spec.parameters.size.disk
+      target: cluster.storage.size</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Stdlib template (<code>templates/provisioning-helm.yaml</code>, abbreviated):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">spec:
+  source: |
+    release.spec.forProvider.chart = {
+      repository = {$slapperRef: renderer.spec.repository.kcl}
+      name       = {$slapperRef: renderer.spec.chart.kcl}
+      version    = {$slapperRef: renderer.spec.version.kcl}
+    }
+    release.spec.forProvider.values = {$slapperRef: renderer.values.kcl}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>After conversion, the chart fields are inlined as KCL string literals, and <code>values</code> becomes a KCL expression where <code>cluster.instances</code> and <code>cluster.storage.size</code> resolve to <code>oxr.spec.parameters.size.replicas</code> and <code>oxr.spec.parameters.size.disk</code> respectively. The remaining default values (for example <code>fullnameOverride: pg</code>) are emitted as literals.</p>
+</div>
+<div class="paragraph">
+<p>Rendered composition step (abbreviated):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">- step: provisioning
+  functionRef:
+    name: function-kcl
+  input:
+    apiVersion: krm.kcl.dev/v1alpha1
+    kind: KCLInput
+    spec:
+      source: |
+        release.spec.forProvider.chart = {
+          repository = "https://charts.cnpg.io/"
+          name       = "cluster"
+          version    = "0.4.0"
+        }
+        release.spec.forProvider.values = {
+          cluster = {
+            instances = oxr.spec.parameters.size.replicas
+            storage = {size = oxr.spec.parameters.size.disk}
+          }
+          fullnameOverride = "pg"
+        }</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_consequences"><a class="anchor" href="#_consequences"></a>Consequences</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Positive:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Maintainers describe the workload once, in the bundle, in a form they already understand (a chart + values + a small mapping).</p>
+</li>
+<li>
+<p>The function input shape stays owned by the stdlib, so changes there do not require every service to be re-authored.</p>
+</li>
+<li>
+<p>Structural placeholders sidestep the escaping problem that would arise from layering a textual template engine on top of inputs that already contain KCL/Helm/CEL.</p>
+</li>
+<li>
+<p><code>template</code> and <code>kcl</code> are renderer-agnostic, so adding <code>plain_manifests</code> later is mostly a new root + a new template, not a new substitution mechanism.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Negative / neutral:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Only <code>helm</code> is implemented in v1. Bundles that need <code>plain_manifests</code> today have to wait.</p>
+</li>
+<li>
+<p>The placeholder mechanism is one more concept maintainers reading stdlib templates have to understand; the payoff is they only see it in stdlib templates, not in their own bundles.</p>
+</li>
+<li>
+<p>The KCL emitter is deliberately small and rejects Go types it does not know how to render. Stdlib authors adding new value shapes may need to extend it.</p>
+</li>
+<li>
+<p><code>--no-stdlib</code> silently bypasses the whole mechanism. The warning log is the only signal; the resulting <code>xpkg/</code> is not installable, which matches the flag&#8217;s documented debug-only intent.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © VSHN 2026 – All Rights Reserved. <a href="https://legal.docs.vshn.ch/legal/privacy_policy_en.html">Privacy Policy</a>, <a href="https://vshn.ch/en/imprint/">Imprint</a>, and <a href="https://vshn.ch/en/contact/">Contact</a>.</p>
+</footer>
+<script src="../../_/js/site-ea6a1a32.js"></script>
+<script async src="../../_/js/vendor/highlight-38cd52df.js"></script>
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+});
+</script>
+  </body>
+</html>

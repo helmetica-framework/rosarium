@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en" prefix="og: http://ogp.me/ns/website#">
+  <head itemscope itemtype="http://schema.org/WebSite">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>ADR0011 - CRD Controller Architecture :: Helmetica Docs</title>
+    <meta property="og:title" itemprop="name" content="ADR0011 - CRD Controller Architecture">
+    <meta name="twitter:title" content="ADR0011 - CRD Controller Architecture">
+    <link rel="canonical" href="https://docs.helmetica.io/adrs/0011-crd-controller-architecture.html">
+    <meta property="og:url" content="https://docs.helmetica.io/adrs/0011-crd-controller-architecture.html">
+    <link rel="prev" href="0010-s3-bucket-provisioning.html">
+    <link rel="next" href="0012-testing.html">
+    <meta name="generator" content="Antora 3.1.14">
+    <link rel="stylesheet" href="../_/css/site-db8bacea.css">
+    <link rel="stylesheet" href="../_/css/helmetica.css">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Helmetica Docs" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="vshn_ch">
+<meta property="og:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<link itemprop="image" href="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+<meta name="twitter:image" content="https://handbook.vshn.ch/_images/2021_LOGO_VSHN_color-notext-square-transparent.png">
+    <meta property="og:locale" content="en_US" />
+    <script>var uiRootPath = '../_'</script>
+    <script>var searchPagePath = 'search.html'</script>
+<script async src="https://plausible.io/js/pa-NojN8JyYTClesza6B7wiE.js"></script>
+<script>window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};plausible.init()</script>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<link rel="apple-touch-icon" sizes="152x152" href="/_/img/favicon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/_/img/favicon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/_/img/favicon-180x180.png">
+
+<link rel="icon" type="image/png" href="/_/img/favicon-196x196.png" sizes="196x196">
+<link rel="icon" type="image/png" href="/_/img/favicon-192x192.png" sizes="192x192">
+<link rel="icon" type="image/png" href="/_/img/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="/_/img/favicon-16x16.png" sizes="16x16">
+<link rel="icon" type="image/png" href="/_/img/favicon-32x32.png" sizes="32x32">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <div class="navbar-item">
+        <div class="vshn_logo"></div>
+        <a href="https://docs.helmetica.io">Helmetica Docs
+          </a>
+      </div>
+      <button class="navbar-search-toggle" aria-label="Toggle search" aria-expanded="false" data-target="topbar-search">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+      </button>
+      <button class="navbar-burger" aria-label="Toggle navigation menu" aria-expanded="false" data-target="topbar-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-search" class="navbar-search">
+      <div class="search-field">
+        <input id="search-input" class="search-input" type="search" placeholder="Search" aria-label="Search">
+        <button type="submit" class="search-button" aria-label="Search">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.156a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+  <a class="navbar-link" href="#">VSHN</a>
+  <div class="navbar-dropdown">
+    <a class="navbar-item" target="_blank" href="https://www.vshn.ch/">Main website</a>
+    <a class="navbar-item" target="_blank" href="https://handbook.vshn.ch/">Handbook</a>
+    <a class="navbar-item" target="_blank" href="https://kb.vshn.ch/">Knowledge Base</a>
+    <a class="navbar-item" target="_blank" href="https://products.vshn.ch/">Products</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appuio.cloud/">APPUiO Cloud Docs</a>
+    <a class="navbar-item" target="_blank" href="https://docs.appcat.ch/">AppCat Docs</a>
+    <a class="navbar-item" target="_blank" href="https://syn.tools/">Project Syn</a>
+    <a class="navbar-item" target="_blank" href="https://k8up.io/">K8up</a>
+  </div>
+</div>
+      </div>
+    </div>
+  </nav>
+</header><div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <h3 class="title"><a href="../index.html">Helmetica Framework</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../getting-started.html">Getting started</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../concepts.html">Concepts</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../architecture.html">Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../guidelines.html">Guidelines</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../reagents.html">Reagent catalogue</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle" aria-label="Toggle section"></button>
+    <a class="nav-link" href="index.html">ADRs</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0005-package-format.html">ADR0005 - Service Package Format</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0006-change-tracking.html">ADR0006 - Change Tracking</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0007-helm-tooling.html">ADR0007 - Helm Tooling</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0008-harness-depedencies.html">ADR0008 - Operator Harness / Dependencies Draft ADR</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0009-improve-wrapper-chart-ux.html">ADR0009 - Improve Wrapper Chart UX</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0010-s3-bucket-provisioning.html">ADR0010 - S3 Bucket Provisioning</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="0011-crd-controller-architecture.html">ADR0011 - CRD Controller Architecture</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0012-testing.html">ADR0012 - Testing Concept</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0013-automatic-maintenance.html">ADR0013 - Automatic Service Maintenance</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0014-billing-for-claims.html">ADR0014 - Billing for Claims</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0015-logging.html">ADR0015 - Logging</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0016-monitoring-alerting.html">ADR0016 - Monitoring and Alerting</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0017-nested-services.html">ADR0017 - Nested Services</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="0018-custom-health-checks.html">ADR0018 - Custom Health Checks</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Helmetica Framework</span>
+  </div>
+  <ul class="components">
+    <li class="component-group"><span class="group-title">Framework</span>
+      <ul class="group-components">
+        <li class="component is-current"><a class="title" href="../index.html">Helmetica Framework</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../reagents.html">Catalogue</a></li>
+        <li class="component"><a class="title" href="../reagent-mariadb/index.html">MariaDB</a></li>
+        <li class="component"><a class="title" href="../reagent-redis/index.html">Redis</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Building reagents</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../azoth/index.html">Azoth</a></li>
+        <li class="component"><a class="title" href="../cupel/index.html">Cupel</a></li>
+        <li class="component"><a class="title" href="../ferment/index.html">Ferment</a></li>
+        <li class="component"><a class="title" href="../transmuter/index.html">Transmuter</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Operators</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../adept/index.html">Adept</a></li>
+        <li class="component"><a class="title" href="../aludel-cloudscale/index.html">Aludel cloudscale</a></li>
+        <li class="component"><a class="title" href="../ampulla/index.html">Ampulla</a></li>
+        <li class="component"><a class="title" href="../chrysopoeia/index.html">Chrysopoeia</a></li>
+        <li class="component"><a class="title" href="../custos/index.html">Custos</a></li>
+        <li class="component"><a class="title" href="../libra/index.html">Libra</a></li>
+        <li class="component"><a class="title" href="../sigillum/index.html">Sigillum</a></li>
+      </ul>
+    </li>
+    <li class="component-group"><span class="group-title">Platform</span>
+      <ul class="group-components">
+        <li class="component"><a class="title" href="../alembic/index.html">Alembic</a></li>
+        <li class="component"><a class="title" href="../athanor/index.html">Athanor</a></li>
+      </ul>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle" aria-label="Toggle sidebar"></button>
+  <a href="../index.html" class="home-link" aria-label="Home"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../index.html">Helmetica Framework</a></li>
+    <li><a href="index.html">ADRs</a></li>
+    <li><a href="0011-crd-controller-architecture.html">ADR0011 - CRD Controller Architecture</a></li>
+  </ul>
+</nav>
+  <div class="edit-this-page"><a href="https://github.com/helmetica-framework/rosarium/edit/main/docs/modules/ROOT/pages/adrs/0011-crd-controller-architecture.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc" data-pagefind-body>
+<h1 class="page" data-pagefind-meta="title">ADR0011 - CRD Controller Architecture</h1>
+<div id="preamble">
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch meta-info-table">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Author</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sebastian Widmer</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Owner</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Reviewers</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Schedar</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Created</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2026-08-12</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Date Updated</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Status</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><span class="draft  status-macro">draft</span></p></td>
+</tr>
+<tr>
+<th class="tableblock halign-left valign-top"><p class="tableblock">Tags</p></th>
+<td class="tableblock halign-left valign-top"><p class="tableblock">framework, framework-2-0, helm, custom-resource-definition, schema, fluxcd, controller-runtime, openapi, crd, values-yaml</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_problem_statement"><a class="anchor" href="#_problem_statement"></a>Problem Statement</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We decided to use Helm charts as the primary interface between service maintainers and the service operators.
+Helm charts are the most used package format in the Kubernetes ecosystem, and both service maintainers and operators are familiar with them.</p>
+</div>
+<div class="paragraph">
+<p>There are many projects that can apply charts in a reconcile loop such as ArgoCD and FluxCD.
+All of those tools suffer from one deficiency: they take a unstructured <code>values.yaml</code> file as input, which makes parameter discovery and validation difficult.
+This is especially true for complex services that have many parameters.</p>
+</div>
+<div class="paragraph">
+<p>Kubernetes allows defining APIs using OpenAPI specifications through Custom Resource Definitions (CRDs).
+This allows defining a structured API which is well integrated into tooling and editors and can be used to validate the input parameters.
+OpenAPI specifications can be quite verbose and complex, which makes them hard to maintain.</p>
+</div>
+<div class="paragraph">
+<p>The goal of this controller is to translate a Helm chart <code>values.yaml</code> file into a CRD with a well defined OpenAPI specification.
+This keeps maintaining a service Helm chart simple, while allowing operators to use a structured API to configure the service.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_high_level_goals"><a class="anchor" href="#_high_level_goals"></a>High level goals</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Provide a structured API for service configuration based on Helm chart values.</p>
+</li>
+<li>
+<p>Allow service maintainers to continue using Helm charts without needing to define a CRD by hand.</p>
+</li>
+<li>
+<p>Make CRDs less of a singleton to allow for multiple versions of the same service to be deployed in the same cluster for testing and development purposes.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_proposed_architecture"><a class="anchor" href="#_proposed_architecture"></a>Proposed Architecture</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="_relying_on_fluxcd_gitops_controllers_for_oci_discovery_and_downloads"><a class="anchor" href="#_relying_on_fluxcd_gitops_controllers_for_oci_discovery_and_downloads"></a>Relying on FluxCD GitOps controllers for OCI discovery and downloads</h3>
+<div class="paragraph">
+<p>FluxCD brings multiple modular controllers to handle OCI repositories.
+It handles authentication, discovery, integrity checking, and downloading of Helm charts from OCI registries.
+By relying on FluxCD for this functionality, we don&#8217;t have to reimplement all those features and can focus on the core functionality of translating Helm chart values into CRDs.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_values_yaml"><a class="anchor" href="#_values_yaml"></a><code>values.yaml</code></h3>
+<div class="paragraph">
+<p>The <code>values.yaml</code> file of a Helm chart defines the configuration options for the chart.
+The controller will read the <code>values.yaml</code> file and generate a CRD with an OpenAPI schema that reflects the structure of the <code>values.yaml</code> file.
+The generated CRD will have a <code>.spec.values</code> field that contains the configuration options defined in the <code>values.yaml</code> file.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml"># This will set the replicaset count.
+replicaCount: 1
+
+# This sets the container image more information can be found here: https://kubernetes.io/docs/concepts/containers/images/
+image:
+  repository: ghcr.io/nginx/nginx-unprivileged
+  # This sets the pull policy for images.
+  pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: ""
+
+# Demonstrates a tagged null type
+# @type: int
+timeoutSeconds:</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>would be translated into the following CRD:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: juiceshops.v3.juiceshop.bundles.helmetica-bundles.io
+spec:
+  group: v3.juiceshop.bundles.helmetica-bundles.io
+  names:
+    kind: JuiceShop
+    listKind: JuiceShopList
+    plural: juiceshops
+    singular: juiceshop
+  scope: Namespaced
+  versions:
+  - name: bundle
+    schema:
+      openAPIV3Schema:
+        properties:
+          spec:
+            description: Configures the desired state of the service.
+            properties:
+              desiredRevision:
+                description: The desired revision of the service.
+                type: string
+              values:
+                description: This field together with the `.spec.version` field defines
+                  the configuration of the service. Every change to either of these
+                  two fields creates a new revision of the service.
+                properties:
+                  image:
+                    description: 'This sets the container image more information can
+                      be found here: https://kubernetes.io/docs/concepts/containers/images/'
+                    properties:
+                      pullPolicy:
+                        description: This sets the pull policy for images.
+                        type: string
+                      repository:
+                        type: string
+                      tag:
+                        description: Overrides the image tag whose default is the
+                          chart appVersion.
+                        type: string
+                    type: object
+                  replicaCount:
+                    description: This will set the replicaset count.
+                    type: integer
+                  timeoutSeconds:
+                    description: Demonstrates a tagged null type
+                    type: integer
+                    nullable: true
+                type: object
+              version:
+                description: The version of the service. Every change to this field
+                  together with the `.spec.values` field creates a new revision of
+                  the service.
+                type: string
+            type: object
+        type: object
+    served: true
+    storage: true
+status:
+  acceptedNames:
+    kind: ""
+    plural: ""
+  conditions: null
+  storedVersions: null</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_controller_api"><a class="anchor" href="#_controller_api"></a>Controller API</h3>
+<div class="paragraph">
+<p>The API should be CRD based and should make it possible to define all possible configuration options for Flux.
+Errors should be reported in a structured and discoverable way.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">apiVersion: helmetica.io/v1
+kind: CustomResourceDefinitionSource
+metadata:
+  name: v6.podinfo <i class="conum" data-value="1"></i><b>(1)</b>
+spec:
+  crdNames: <i class="conum" data-value="2"></i><b>(2)</b>
+    kind: PodInfo
+    plural: podinfos
+  reference: <i class="conum" data-value="3"></i><b>(3)</b>
+    apiVersion: source.toolkit.fluxcd.io/v1
+    kind: OCIRepository
+    name: podinfo-v6
+  versionDiscovery:
+    reference: <i class="conum" data-value="4"></i><b>(4)</b>
+      apiVersion: image.toolkit.fluxcd.io/v1
+      kind: ImageRepository
+      name: podinfo
+status:
+  appliedReferenceGeneration: 1 <i class="conum" data-value="5"></i><b>(5)</b>
+  appliedReferenceRevision: 6.14.0@sha256:476bed61733536f99e7331b0fe4cc9fd70bc6497a855ad38ba49b72de50c1132
+  conditions: <i class="conum" data-value="6"></i><b>(6)</b>
+  - message: CustomResourceDefinition is ready
+    reason: CustomResourceDefinitionReady
+    status: "True"
+    type: Ready</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>Name is unique and if used in the CRD group it ensures that the generated CRD is unique in the cluster.
+The generated name should be namespaced under a domain that does not conflict.
+<code>$NAME.helmetica-bundles.io</code></td>
+</tr>
+<tr>
+<td><i class="conum" data-value="2"></i><b>2</b></td>
+<td>Allows overridding the generated CRD name and group.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="3"></i><b>3</b></td>
+<td>Reference to the OCIRepository resource that contains the Helm chart.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="4"></i><b>4</b></td>
+<td>Reference to the ImageRepository resource that discovers the Helm chart versions.
+This is used to generate the enum for the <code>.spec.version</code> field in the CRD.
+If left empty, the <code>.spec.version</code> field will be a string without any validation.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="5"></i><b>5</b></td>
+<td>The generation and revision of the referenced OCIRepository resource that was used to generate the CRD.</td>
+</tr>
+<tr>
+<td><i class="conum" data-value="6"></i><b>6</b></td>
+<td>The conditions of the generated CRD resource.
+Shows any errors that occurred during generation and the readiness of the generated CRD.</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="_fluxcd_resources"><a class="anchor" href="#_fluxcd_resources"></a>FluxCD resources</h4>
+<div class="paragraph">
+<p>The FluxCD resources used in the example above are defined as follows:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-yaml hljs" data-lang="yaml">---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: podinfo-v6
+spec:
+  interval: 5m
+  provider: generic
+  ref:
+    semver: 6.x <i class="conum" data-value="1"></i><b>(1)</b>
+  url: oci://ghcr.io/stefanprodan/charts/podinfo
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: podinfo
+spec:
+  exclusionList:
+  - ^.*\.sig$
+  - ^sha256-.+$
+  image: ghcr.io/stefanprodan/charts/podinfo
+  interval: 5m
+  provider: generic</code></pre>
+</div>
+</div>
+<div class="colist arabic">
+<table>
+<tr>
+<td><i class="conum" data-value="1"></i><b>1</b></td>
+<td>For production use the semver should be set to a major version range to avoid breaking changes in the generated CRD.
+The applied CRD will be checked for (accidental) breaking changes and will be rejected if the OpenAPI schema has changed in a way that is not backwards compatible.
+Because of the breaking change detection, it is safe to use a semver range that allows for minor and patch version updates.
+Users that want a specifig version for testing purposes can create a new <code>OCIRepository</code> plus <code>CustomResourceDefinitionSource</code> resource with a specific version to generate a CRD for that version.</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_implementation"><a class="anchor" href="#_implementation"></a>Implementation</h3>
+<div class="paragraph">
+<p>The controller watches <code>CustomResourceDefinitionSource</code> resources and their referenced <code>OCIRepository</code> and <code>ImageRepository</code> resources.</p>
+</div>
+<div class="paragraph">
+<p>On reconcile the controller will:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Download the Helm chart from the referenced <code>OCIRepository</code> resource.</p>
+</li>
+<li>
+<p>Unpack the chart and read the <code>values.yaml</code> file.</p>
+</li>
+<li>
+<p>Generate a CRD with an OpenAPI schema based on the <code>values.yaml</code> file.</p>
+</li>
+<li>
+<p>If an <code>ImageRepository</code> resource is referenced</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Download the chart versions from the <code>ImageRepository</code></p>
+</li>
+<li>
+<p>Filters versions based on the chart version <code>~MAJOR, &#8656; VERSION</code></p>
+</li>
+<li>
+<p>Generate an enum for the <code>.spec.version</code> field in the CRD based on the filtered versions.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>If a CRD with the same name already exists</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Compare the OpenAPI schema of the existing CRD with the generated one.</p>
+</li>
+<li>
+<p>If the schema has changed in a way that is not backwards compatible, reject the update and report an error in the <code>CustomResourceDefinitionSource</code> status.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Update the existing CRD with the new schema.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination" data-pagefind-ignore>
+  <span class="prev"><a href="0010-s3-bucket-provisioning.html">ADR0010 - S3 Bucket Provisioning</a></span>
+  <span class="next"><a href="0012-testing.html">ADR0012 - Testing Concept</a></span>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>Copyright © VSHN 2026 – All Rights Reserved. <a href="https://legal.docs.vshn.ch/legal/privacy_policy_en.html">Privacy Policy</a>, <a href="https://vshn.ch/en/imprint/">Imprint</a>, and <a href="https://vshn.ch/en/contact/">Contact</a>.</p>
+</footer>
+<script src="../_/js/site-ea6a1a32.js"></script>
+<script async src="../_/js/vendor/highlight-38cd52df.js"></script>
+<script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  messageStyle: "none",
+  tex2jax: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    ignoreClass: "nostem|nolatexmath"
+  },
+  asciimath2jax: {
+    delimiters: [["\\$", "\\$"]],
+    ignoreClass: "nostem|noasciimath"
+  },
+  TeX: { equationNumbers: { autoNumber: "none" } }
+});
+</script>
+  </body>
+</html>
