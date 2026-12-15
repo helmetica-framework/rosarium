@@ -1,4 +1,6 @@
 apiVersion: v2
+annotations:
+  crd.bundle.helmetica.io/vendor: vshn
 dependencies:
 # The framework's shared templates. templates/azoth.yaml is what renders them.
 - name: azoth

@@ -20,10 +20,10 @@ import (
 // is its prima materia.
 const azoth = "azoth"
 
-// vendor prefixes a reagent's chart name in its API group, so services of
-// different vendors never share a group. Every reagent discovered today is
-// managed by VSHN: a chart named redis is ordered as v0.vshnredis.
-const vendor = "vshn"
+// VendorAnnotation names who manages a reagent. Its value prefixes the chart
+// name in the API group, so services of different vendors never share one:
+// a chart named redis with vendor vshn is ordered as v0.vshnredis.
+const VendorAnnotation = "crd.bundle.helmetica.io/vendor"
 
 // ReagentDoc is what the docs say about a reagent's end-user API.
 type ReagentDoc struct {
@@ -42,13 +42,14 @@ func Reagent(chartDir string) (ReagentDoc, error) {
 		return ReagentDoc{}, fmt.Errorf("loading chart %s: %w", chartDir, err)
 	}
 	// The platform names the API group in its ClaimDefinition; document the
-	// conventional one: v<major>.<vendor><chart name>.
+	// conventional one: v<major>.<vendor><chart name>, or v<major>.<chart name>
+	// without a vendor annotation.
 	version, err := semver.StrictNewVersion(strings.ReplaceAll(chart.Metadata.Version, "_", "+"))
 	if err != nil {
 		return ReagentDoc{}, fmt.Errorf("parsing version of chart %s: %w", chartDir, err)
 	}
 	opts := []schemagen.GenerateOption{
-		schemagen.WithGroup(fmt.Sprintf("v%d.%s%s.helmetica-bundles.io", version.Major(), vendor, chart.Name())),
+		schemagen.WithGroup(fmt.Sprintf("v%d.%s%s.helmetica-bundles.io", version.Major(), chart.Metadata.Annotations[VendorAnnotation], chart.Name())),
 	}
 	if chart.Metadata.Annotations[schemagen.CRDKindAnnotation] == "" {
 		// The platform names the CRD in its ClaimDefinition; without a chart

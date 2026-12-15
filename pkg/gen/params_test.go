@@ -74,6 +74,9 @@ func TestReagent_NoExports(t *testing.T) {
 	if d.PrimaMateria != "" {
 		t.Errorf("no dependencies, PrimaMateria = %q", d.PrimaMateria)
 	}
+	if d.Group != "v1.hidden.helmetica-bundles.io" {
+		t.Errorf("no vendor annotation, Group = %q", d.Group)
+	}
 }
 
 func TestReagent_MissingDir(t *testing.T) {
