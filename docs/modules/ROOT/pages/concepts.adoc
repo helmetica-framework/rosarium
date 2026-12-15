@@ -38,7 +38,7 @@ Terms without an alchemical origin have a dash in the middle column.
 
 |[[bundle]]Bundle API group
 |—
-|The API group of a generated CRD, `<ClaimDefinition name>.helmetica-bundles.io`, for example `v0.redis.helmetica-bundles.io`. It keeps each service's kind apart from everything else in the cluster.
+|The API group of a generated CRD, `<ClaimDefinition name>.helmetica-bundles.io`. It keeps each service's kind apart from everything else in the cluster. Reagents managed by VSHN are named `v<major>.vshn<service>`, for example `v0.vshnredis.helmetica-bundles.io` with the kind `Redis`.
 
 |[[chrysopoeia]]Chrysopoeia
 |Gold-making, the transmutation of base metal into gold.
