@@ -21,6 +21,7 @@ Each ADR lists its author, owner, reviewers and status at the top.
 * xref:adrs/0016-monitoring-alerting.adoc[]
 * xref:adrs/0017-nested-services.adoc[]
 * xref:adrs/0018-custom-health-checks.adoc[]
+* xref:adrs/0019-odoo-billing.adoc[]
 
 == Archive
 
