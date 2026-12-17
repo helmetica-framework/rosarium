@@ -21,7 +21,7 @@ func TestReagent_Redis(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if d.Group != "v0.redis.helmetica-bundles.io" || d.Kind != "Redis" || d.Version != "bundle" {
+	if d.Group != "v0.vshnredis.helmetica-bundles.io" || d.Kind != "Redis" || d.Version != "bundle" {
 		t.Errorf("GVK = %s/%s %s", d.Group, d.Version, d.Kind)
 	}
 	if d.ChartVersion != "0.1.0" || d.PrimaMateria != "redis-ha" || d.PrimaMateriaVersion != "4.39.1" {
@@ -35,7 +35,7 @@ func TestReagent_Redis(t *testing.T) {
 		t.Error("non-exported value redis.replicas listed")
 	}
 	for _, want := range []string{
-		"apiVersion: v0.redis.helmetica-bundles.io/bundle",
+		"apiVersion: v0.vshnredis.helmetica-bundles.io/bundle",
 		"kind: Redis",
 		"  approval:\n    strategy: Automatic",
 	} {
@@ -73,6 +73,9 @@ func TestReagent_NoExports(t *testing.T) {
 	}
 	if d.PrimaMateria != "" {
 		t.Errorf("no dependencies, PrimaMateria = %q", d.PrimaMateria)
+	}
+	if d.Group != "v1.hidden.helmetica-bundles.io" {
+		t.Errorf("no vendor annotation, Group = %q", d.Group)
 	}
 }
 

@@ -16,7 +16,7 @@ The services installed on your cluster show up as resource types in the `helmeti
 kubectl api-resources | grep helmetica-bundles.io
 ----
 
-The API group names the major version of the service, for example `v0.redis.helmetica-bundles.io`.
+The API group names the major version and the vendor of the service, for example `v0.vshnredis.helmetica-bundles.io` for Redis managed by VSHN.
 A new major version gets a new group, so an existing instance never changes its API underneath you.
 
 To see every field and its description, use `kubectl explain`:
@@ -32,7 +32,7 @@ You order an instance by creating a xref:concepts.adoc#claim[claim] in your name
 
 [source,yaml]
 ----
-apiVersion: v0.redis.helmetica-bundles.io/bundle
+apiVersion: v0.vshnredis.helmetica-bundles.io/bundle
 kind: Redis
 metadata:
   name: cache
@@ -123,7 +123,7 @@ metadata:
   name: restart-cache
   namespace: my-app
 spec:
-  apiVersion: v0.redis.helmetica-bundles.io/bundle
+  apiVersion: v0.vshnredis.helmetica-bundles.io/bundle
   kind: Redis
   claim: cache
   type: restart

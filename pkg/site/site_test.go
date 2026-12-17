@@ -36,9 +36,9 @@ func redis() Source {
 		Name: "reagent-redis", Title: "Redis", Group: config.GroupReagents, Branch: "main", Nav: []string{"modules/ROOT/nav.adoc"},
 		Repo: discover.Repo{Name: "reagent-redis", Description: "Redis services provided by helmetica",
 			HTMLURL: "https://github.com/helmetica-framework/reagent-redis", Topics: []string{"database", "helmetica-reagent"}},
-		Reagent: &gen.ReagentDoc{Group: "v0.redis.helmetica-bundles.io", Version: "bundle", Kind: "Redis",
+		Reagent: &gen.ReagentDoc{Group: "v0.vshnredis.helmetica-bundles.io", Version: "bundle", Kind: "Redis",
 			Fields:       []schemadoc.Field{{Path: "service.plan", Type: "string", Default: "standard-1"}},
-			Example:      "apiVersion: v0.redis.helmetica-bundles.io/bundle\nkind: Redis\n",
+			Example:      "apiVersion: v0.vshnredis.helmetica-bundles.io/bundle\nkind: Redis\n",
 			ChartVersion: "0.1.0", PrimaMateria: "redis-ha", PrimaMateriaVersion: "4.39.1"},
 	}
 }

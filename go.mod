@@ -3,6 +3,7 @@ module github.com/helmetica-framework/rosarium
 go 1.27.3
 
 require (
+	github.com/Masterminds/semver/v3 v3.5.0
 	github.com/helmetica-framework/chrysopoeia v0.2.1-0.20261124213625-da95ea9e08d2
 	github.com/spf13/cobra v1.10.2
 	helm.sh/helm/v4 v4.2.4
@@ -11,7 +12,6 @@ require (
 )
 
 require (
-	github.com/Masterminds/semver/v3 v3.5.0 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
 	github.com/emicklei/go-restful/v3 v3.13.0 // indirect
 	github.com/fxamacker/cbor/v2 v2.9.2 // indirect
