@@ -6,7 +6,7 @@
 :adr_date:      2026-09-18
 :adr_upd_date:  -
 :adr_status:    draft
-:adr_tags:      framework, framework-2-0, billing, chrysopoeia, appcat
+:adr_tags:      framework, framework-2-0, billing, chrysopoeia, helmetica
 
 include::partial$adr-meta.adoc[]
 
@@ -110,7 +110,7 @@ Billing keeps going without an edit to any central config.
 
 ## Decision
 
-AppCat brings a namespaced `BillingData` CRD.
+Helmetica brings a namespaced `BillingData` CRD.
 Each service chart renders at least one `BillingData` manifest per instance with Helm templating.
 It defines what gets billed for that instance by reporting key, value tuples.
 A service usually only needs one manifest.
