@@ -218,7 +218,7 @@ redis:
   exporter:
     enabled: true
     image: quay.io/oliver006/redis_exporter
-    tag: v1.97.0@sha256:f5f903fbe77571d455ede0453b084d6840bc62fc105efac001034421cab83b99
+    tag: v1.101.1@sha256:fc7bcb37a53b0e2d29f5714d7fb7bc34a6fc43384e47dd2a9e3d85a14777806c
     serviceMonitor:
       enabled: true
 
